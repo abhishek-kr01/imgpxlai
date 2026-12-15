@@ -110,9 +110,13 @@ Before building any page: read `design/DESIGN_MAPPING.md`, inspect the correspon
 ---
 
 ## 13. Git & Version Control Workflow
-- **Branches:** `main` (production), `develop` (integration), and descriptive feature/fix/chore/docs/test/refactor/ci branches (e.g., `feature/authentication`, `fix/oauth-callback`). **Never** include phase numbers in branch names.
+- **Branches:** `main` (production), `develop` (integration), and descriptive `feature/`, `fix/`, `chore/`, `docs/`, `refactor/`, `test/`, or `ci/` branches (e.g., `feature/authentication`, `fix/oauth-callback`). **Never** include implementation phase numbers in branch names.
 - **Commits:** Follow Conventional Commits (`feat(scope): ...`, `fix(scope): ...`, `chore: ...`). Keep commits small, focused, and imperative.
-- **Agent Authorization:**
-  - May create appropriately named branches from `develop` (or `main` for `hotfix/`), create Conventional Commits, push approved changes, and open PRs referencing `IMPLEMENTATION_PLAN.md` task IDs.
-  - Must **never** push directly to `main` or `develop` after initial setup, auto-merge PRs, force-push, rewrite published history, discard user changes, delete branches without approval, or commit secrets.
+- **Mandatory GitHub Pull Request Workflow:**
+  - Every completed implementation must be committed and pushed to its development branch.
+  - Every integration into `develop` (or `main`) **must** use an actual GitHub Pull Request via authenticated GitHub CLI (`gh`, or `C:\Program Files\GitHub CLI\gh.exe` if not in `PATH`).
+  - Report the actual PR number and URL (never report `/pull/new/` or `/compare/` URLs as an existing PR).
+  - Explicit user approval is required before merging any PR. After merge, synchronize local `develop` with `origin/develop` before starting dependent work.
+  - **Strictly Prohibited:** Direct pushes to `main` or `develop`, local Git merges followed by direct pushes, bypassing required checks, force-pushing, rewriting published history, committing credentials, or deleting branches without approval.
+  - If PR creation or merging fails, stop and report the blocker—never use local Git merging as a fallback.
 - **Documentation:** Update `IMPLEMENTATION_PLAN.md` and `README.md` as verified work progresses; do not modify `PRD.md` or `design/` without approval.
