@@ -1,0 +1,301 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Resizer — imgpxlai</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-bg': '#09090B',
+        'secondary-bg': '#111113',
+        'card-bg': '#18181B',
+        'elevated-surface': '#202024',
+        'surface': '#09090B',
+        'on-surface': '#FAFAFA',
+        'surface-container-low': '#111113',
+        'surface-container': '#18181B',
+        'surface-container-high': '#202024',
+        'on-surface-variant': '#A1A1AA',
+        'primary-purple': '#8B5CF6',
+        'secondary-indigo': '#6366F1',
+        'accent-cyan': '#22D3EE',
+        'on-accent-cyan': '#001F25',
+        'primary': '#6D3BD7',
+        'on-primary': '#FAFAFA',
+        'primary-container': '#23005C',
+        'on-primary-container': '#E9DDFF',
+        'secondary': '#494BD6',
+        'on-secondary': '#FAFAFA',
+        'secondary-container': '#1000A9',
+        'on-secondary-container': '#E1E0FF',
+        'primary-text': '#FAFAFA',
+        'secondary-text': '#A1A1AA',
+        'muted-text': '#71717A',
+        'border': '#27272A',
+        'outline': '#27272A',
+        'outline-variant': '#3F3F46',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'error': '#EF4444',
+        'on-error': '#1C1C1C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        'section': '64px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Toolbar -->
+  <header class="h-14 bg-secondary-bg border-b border-border px-md sm:px-lg flex items-center justify-between gap-md shrink-0 z-30">
+    <div class="flex items-center gap-md min-w-0">
+      <a href="../landing-page/LandingPage.html" class="flex items-center gap-xs text-on-surface shrink-0" aria-label="imgpxlai home">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="24" height="24" rx="6" stroke="currentColor" stroke-width="1.75" class="text-border"></rect>
+          <rect x="6" y="6" width="5" height="5" rx="1" fill="#8B5CF6"></rect>
+          <rect x="12" y="6" width="4" height="4" rx="1" fill="#6366F1" opacity="0.7"></rect>
+          <path d="M18.5 11L19.8 14.2L23 15.5L19.8 16.8L18.5 20L17.2 16.8L14 15.5L17.2 14.2L18.5 11Z" fill="#22D3EE"></path>
+        </svg>
+        <span class="hidden sm:inline font-headline text-headline-sm lowercase text-on-surface">imgpxlai</span>
+      </a>
+      <span class="h-5 w-px bg-border hidden sm:inline-block" aria-hidden="true"></span>
+      <a href="../user-dashboard/UserDashboard.html" class="inline-flex items-center gap-xs px-sm py-xs rounded text-body-sm text-secondary-text hover:text-on-surface hover:bg-elevated-surface transition-colors shrink-0">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+        <span class="hidden md:inline">Back to Dashboard</span>
+      </a>
+      <input type="text" value="camera_social_post.jpg" aria-label="Editable image name" class="bg-transparent border border-transparent hover:border-border focus:border-primary-purple focus:bg-card-bg rounded px-sm py-xs text-body-sm text-on-surface w-40 sm:w-52 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+    </div>
+
+    <div class="hidden md:flex items-center gap-xs">
+      <button type="button" aria-label="Undo" class="w-8 h-8 rounded hover:bg-elevated-surface text-secondary-text hover:text-on-surface flex items-center justify-center"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">undo</span></button>
+      <button type="button" aria-label="Redo" class="w-8 h-8 rounded hover:bg-elevated-surface text-secondary-text hover:text-on-surface flex items-center justify-center"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">redo</span></button>
+      <button type="button" aria-label="Reset" class="inline-flex items-center gap-xs px-sm py-xs rounded hover:bg-elevated-surface text-body-sm text-secondary-text hover:text-on-surface"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">restart_alt</span><span>Reset</span></button>
+    </div>
+
+    <div class="flex items-center gap-sm shrink-0">
+      <span class="hidden sm:inline-flex items-center gap-xs px-md py-xs rounded-full bg-primary-container border border-primary-purple text-label-md text-on-primary-container tabular-nums">
+        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">bolt</span>
+        <span>8 Credits</span>
+      </span>
+      <button type="button" class="inline-flex items-center gap-xs px-lg py-xs rounded bg-gradient-to-r from-primary to-secondary text-label-lg text-on-primary hover:opacity-90 transition-opacity">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+        <span>Download</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="flex-1 flex flex-col md:flex-row min-h-0">
+    <!-- Left Vertical Tool Rail -->
+    <aside aria-label="Editing Tools" class="hidden md:flex w-14 shrink-0 bg-secondary-bg border-r border-border py-md flex-col items-center gap-sm">
+      <a href="../unified-image-editor/UnifiedImageEditor.html" title="Upload Image" aria-label="Upload Image" class="w-10 h-10 rounded text-secondary-text hover:text-on-surface hover:bg-elevated-surface flex items-center justify-center"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_photo_alternate</span></a>
+      <div class="w-6 h-px bg-border my-xs" aria-hidden="true"></div>
+      <a href="../ai-background-remover/AiBackgroundRemover.html" title="Background Removal" aria-label="Background Removal" class="w-10 h-10 rounded text-secondary-text hover:text-on-surface hover:bg-elevated-surface flex items-center justify-center"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_fix_high</span></a>
+      <a href="../image-resizer/ImageResizer.html" title="Resize" aria-label="Resize" class="w-10 h-10 rounded bg-primary-container border border-primary-purple text-on-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">aspect_ratio</span></a>
+      <a href="../image-compressor/ImageCompressor.html" title="Compress" aria-label="Compress" class="w-10 h-10 rounded text-secondary-text hover:text-on-surface hover:bg-elevated-surface flex items-center justify-center"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">compress</span></a>
+      <a href="../image-filters/ImageFilters.html" title="Filters" aria-label="Filters" class="w-10 h-10 rounded text-secondary-text hover:text-on-surface hover:bg-elevated-surface flex items-center justify-center"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span></a>
+      <a href="../image-format-converter/ImageFormatConverter.html" title="Format Conversion" aria-label="Format Conversion" class="w-10 h-10 rounded text-secondary-text hover:text-on-surface hover:bg-elevated-surface flex items-center justify-center"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">swap_horiz</span></a>
+    </aside>
+
+    <!-- Center Canvas -->
+    <main class="flex-1 bg-primary-bg relative flex flex-col items-center justify-center p-lg sm:p-2xl min-h-[420px]">
+      <div class="relative w-full max-w-xl aspect-square max-h-[520px] rounded-md overflow-hidden border border-primary-purple bg-card-bg flex items-center justify-center">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrB3w9pVBP2TgI639Kn_SNfYwt-CaicjUiQn1DJM2-xfS83wLMp2FtbJyGZtm7hRfeowzhI2zTwezK6UQN_XQucLUj3WcNxJxAdk6REgrTo2BPYVo9QvQp8Q2I4-Q1fP-8apd-ogfj1T--AnuqKz23uPNG1H-MlmRSx8K5YvYsMk-_hVcFIOcqwvYQc4U8H_TdOKCPADeeZy2fuHmX4ox4R5VyBFbYBQ90ordSOtuqO-83tcWzTQb-nFvCv6" alt="Resized image preview" class="w-full h-full object-cover">
+        <span id="canvas-dim-badge" class="absolute bottom-md right-md px-md py-xs rounded bg-secondary-bg border border-border text-label-md text-on-surface tabular-nums">1080 × 1080 px</span>
+      </div>
+    </main>
+
+    <!-- Right Settings Panel -->
+    <aside aria-label="Image Resizer Settings" class="w-full md:w-80 shrink-0 bg-secondary-bg border-t md:border-t-0 md:border-l border-border p-lg flex flex-col justify-between gap-xl">
+      <div class="flex flex-col gap-lg">
+        <div class="pb-md border-b border-border">
+          <div class="flex items-center justify-between gap-sm">
+            <h1 class="font-headline text-headline-sm text-on-surface">Image Resizer</h1>
+            <span class="px-sm py-xs rounded-full bg-card-bg border border-border text-label-md text-accent-cyan tabular-nums">1 credit</span>
+          </div>
+          <p class="text-body-sm text-secondary-text mt-xs">Resize to exact dimensions or pick a platform preset.</p>
+        </div>
+
+        <!-- Original & Output Summary -->
+        <div class="grid grid-cols-2 gap-sm bg-card-bg border border-border rounded p-md text-body-sm">
+          <div>
+            <div class="text-secondary-text">Original</div>
+            <div class="text-on-surface font-medium tabular-nums">2400 × 1800</div>
+          </div>
+          <div class="text-right">
+            <div class="text-secondary-text">Output</div>
+            <div id="output-dim-summary" class="text-accent-cyan font-medium tabular-nums">1080 × 1080</div>
+          </div>
+        </div>
+
+        <!-- Width & Height Inputs -->
+        <div class="grid grid-cols-2 gap-sm">
+          <label class="flex flex-col gap-xs">
+            <span class="text-label-md text-secondary-text">Width (px)</span>
+            <input id="resize-width" type="number" value="1080" class="w-full px-md py-xs rounded bg-card-bg border border-border text-body-md text-on-surface tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary-purple">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="text-label-md text-secondary-text">Height (px)</span>
+            <input id="resize-height" type="number" value="1080" class="w-full px-md py-xs rounded bg-card-bg border border-border text-body-md text-on-surface tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary-purple">
+          </label>
+        </div>
+
+        <!-- Maintain Aspect Ratio Toggle -->
+        <label class="flex items-center justify-between py-xs cursor-pointer">
+          <span class="text-label-md text-on-surface">Maintain aspect ratio</span>
+          <input type="checkbox" checked class="rounded bg-card-bg border-border text-primary-purple focus:ring-primary-purple">
+        </label>
+
+        <!-- Resize Presets -->
+        <div class="flex flex-col gap-xs">
+          <span class="text-label-md text-secondary-text">Resize Presets</span>
+          <div class="flex flex-col gap-xs">
+            <button type="button" data-w="1080" data-h="1080" class="preset-btn flex items-center justify-between px-md py-sm rounded bg-primary-container border border-primary-purple text-label-md text-on-primary-container">
+              <span>Instagram Post</span><span class="tabular-nums">1080 × 1080</span>
+            </button>
+            <button type="button" data-w="1080" data-h="1920" class="preset-btn flex items-center justify-between px-md py-sm rounded bg-card-bg border border-border text-label-md text-secondary-text hover:text-on-surface">
+              <span>Instagram Story</span><span class="tabular-nums">1080 × 1920</span>
+            </button>
+            <button type="button" data-w="1280" data-h="720" class="preset-btn flex items-center justify-between px-md py-sm rounded bg-card-bg border border-border text-label-md text-secondary-text hover:text-on-surface">
+              <span>YouTube Thumbnail</span><span class="tabular-nums">1280 × 720</span>
+            </button>
+            <button type="button" data-w="820" data-h="312" class="preset-btn flex items-center justify-between px-md py-sm rounded bg-card-bg border border-border text-label-md text-secondary-text hover:text-on-surface">
+              <span>Facebook Cover</span><span class="tabular-nums">820 × 312</span>
+            </button>
+            <button type="button" data-w="1920" data-h="1080" class="preset-btn flex items-center justify-between px-md py-sm rounded bg-card-bg border border-border text-label-md text-secondary-text hover:text-on-surface">
+              <span>Full HD</span><span class="tabular-nums">1920 × 1080</span>
+            </button>
+            <button type="button" data-w="1600" data-h="900" class="preset-btn flex items-center justify-between px-md py-sm rounded bg-card-bg border border-border text-label-md text-secondary-text hover:text-on-surface">
+              <span>Custom Size</span><span class="tabular-nums">Custom</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-md border-t border-border flex flex-col gap-sm">
+        <button type="button" class="w-full inline-flex items-center justify-center gap-sm px-xl py-md rounded bg-gradient-to-r from-primary to-secondary text-label-lg text-on-primary hover:opacity-90 transition-opacity">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">aspect_ratio</span>
+          <span>Resize Image</span>
+        </button>
+        <button type="button" class="w-full inline-flex items-center justify-center gap-sm px-xl py-sm rounded bg-card-bg border border-border text-label-lg text-on-surface hover:bg-elevated-surface transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+          <span>Download</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Mobile Bottom Tool Navigation -->
+  <nav aria-label="Mobile Editing Tools" class="md:hidden bg-secondary-bg border-t border-border px-sm py-xs flex items-center justify-around">
+    <a href="../ai-background-remover/AiBackgroundRemover.html" class="flex flex-col items-center gap-0.5 px-sm py-xs text-secondary-text"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_fix_high</span><span class="text-label-sm">BG</span></a>
+    <a href="../image-resizer/ImageResizer.html" class="flex flex-col items-center gap-0.5 px-sm py-xs text-on-primary-container"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">aspect_ratio</span><span class="text-label-sm">Resize</span></a>
+    <a href="../image-compressor/ImageCompressor.html" class="flex flex-col items-center gap-0.5 px-sm py-xs text-secondary-text"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">compress</span><span class="text-label-sm">Compress</span></a>
+    <a href="../image-filters/ImageFilters.html" class="flex flex-col items-center gap-0.5 px-sm py-xs text-secondary-text"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span><span class="text-label-sm">Filters</span></a>
+    <a href="../image-format-converter/ImageFormatConverter.html" class="flex flex-col items-center gap-0.5 px-sm py-xs text-secondary-text"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">swap_horiz</span><span class="text-label-sm">Convert</span></a>
+  </nav>
+
+  <footer class="h-8 bg-secondary-bg border-t border-border px-lg hidden sm:flex items-center justify-between text-label-md text-secondary-text shrink-0">
+    <div class="flex items-center gap-lg tabular-nums"><span>2400 × 1800 px</span><span>JPG</span><span>1.42 MB</span></div>
+    <div class="flex items-center gap-xs text-success"><span class="w-2 h-2 rounded-full bg-success"></span><span>Ready</span></div>
+  </footer>
+
+  <script>
+    (function () {
+      const wInput = document.getElementById('resize-width');
+      const hInput = document.getElementById('resize-height');
+      const summary = document.getElementById('output-dim-summary');
+      const badge = document.getElementById('canvas-dim-badge');
+      const presets = document.querySelectorAll('.preset-btn');
+      function updateDims(w, h) {
+        if (wInput) wInput.value = w;
+        if (hInput) hInput.value = h;
+        if (summary) summary.textContent = w + ' × ' + h;
+        if (badge) badge.textContent = w + ' × ' + h + ' px';
+      }
+      presets.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          updateDims(btn.getAttribute('data-w'), btn.getAttribute('data-h'));
+          presets.forEach(function (b) {
+            b.className = b === btn
+              ? 'preset-btn flex items-center justify-between px-md py-sm rounded bg-primary-container border border-primary-purple text-label-md text-on-primary-container'
+              : 'preset-btn flex items-center justify-between px-md py-sm rounded bg-card-bg border border-border text-label-md text-secondary-text hover:text-on-surface';
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

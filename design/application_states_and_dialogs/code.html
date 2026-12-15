@@ -1,0 +1,340 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Application States and Dialogs — imgpxlai</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-bg': '#09090B',
+        'secondary-bg': '#111113',
+        'card-bg': '#18181B',
+        'elevated-surface': '#202024',
+        'surface': '#09090B',
+        'on-surface': '#FAFAFA',
+        'surface-container-low': '#111113',
+        'surface-container': '#18181B',
+        'surface-container-high': '#202024',
+        'on-surface-variant': '#A1A1AA',
+        'primary-purple': '#8B5CF6',
+        'secondary-indigo': '#6366F1',
+        'accent-cyan': '#22D3EE',
+        'on-accent-cyan': '#001F25',
+        'primary': '#6D3BD7',
+        'on-primary': '#FAFAFA',
+        'primary-container': '#23005C',
+        'on-primary-container': '#E9DDFF',
+        'secondary': '#494BD6',
+        'on-secondary': '#FAFAFA',
+        'secondary-container': '#1000A9',
+        'on-secondary-container': '#E1E0FF',
+        'primary-text': '#FAFAFA',
+        'secondary-text': '#A1A1AA',
+        'muted-text': '#71717A',
+        'border': '#27272A',
+        'outline': '#27272A',
+        'outline-variant': '#3F3F46',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'error': '#EF4444',
+        'on-error': '#1C1C1C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        'section': '64px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <header class="sticky top-0 z-30 bg-secondary-bg border-b border-border px-lg sm:px-2xl h-16 flex items-center justify-between">
+    <div class="flex items-center gap-md">
+      <a href="../landing-page/LandingPage.html" class="flex items-center gap-sm text-on-surface">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="24" height="24" rx="6" stroke="currentColor" stroke-width="1.75" class="text-border"></rect>
+          <rect x="6" y="6" width="5" height="5" rx="1" fill="#8B5CF6"></rect>
+          <rect x="12" y="6" width="4" height="4" rx="1" fill="#6366F1" opacity="0.7"></rect>
+          <path d="M18.5 11L19.8 14.2L23 15.5L19.8 16.8L18.5 20L17.2 16.8L14 15.5L17.2 14.2L18.5 11Z" fill="#22D3EE"></path>
+        </svg>
+        <span class="font-headline text-headline-sm lowercase text-on-surface">imgpxlai</span>
+      </a>
+      <span class="h-5 w-px bg-border" aria-hidden="true"></span>
+      <span class="text-label-lg text-secondary-text">UI States &amp; Dialogs Kit</span>
+    </div>
+    <a href="../user-dashboard/UserDashboard.html" class="text-label-lg text-on-primary-container hover:underline">Back to Dashboard</a>
+  </header>
+
+  <main class="max-w-7xl mx-auto p-lg sm:p-2xl flex flex-col gap-3xl">
+    <div>
+      <h1 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-surface">Application States &amp; Dialogs</h1>
+      <p class="text-body-md text-secondary-text mt-xs">Reusable feedback, loading, error, and confirmation patterns across the imgpxlai platform.</p>
+    </div>
+
+    <!-- Section 1: Upload & Processing States -->
+    <section class="flex flex-col gap-lg">
+      <h2 class="font-headline text-headline-md text-on-surface">Upload &amp; Processing States</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-xl">
+        <!-- 1. Image Uploading -->
+        <div class="bg-card-bg border border-border rounded-md p-xl flex flex-col gap-md">
+          <div class="flex items-center justify-between">
+            <span class="text-title-md text-on-surface">Image Uploading</span>
+            <span class="text-label-md text-accent-cyan tabular-nums">64%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-secondary-bg overflow-hidden">
+            <div class="h-full w-2/3 bg-gradient-to-r from-primary-purple to-secondary-indigo rounded-full"></div>
+          </div>
+          <div class="flex items-center justify-between text-body-sm text-secondary-text">
+            <span>sneaker_studio_raw.png</span>
+            <span class="tabular-nums">3.1 MB / 4.8 MB</span>
+          </div>
+        </div>
+
+        <!-- 2. Image Processing -->
+        <div class="bg-card-bg border border-border rounded-md p-xl flex items-center gap-lg">
+          <span class="material-symbols-outlined text-[32px] text-accent-cyan animate-spin shrink-0" aria-hidden="true">progress_activity</span>
+          <div>
+            <div class="text-title-md text-on-surface">Processing with AI...</div>
+            <p class="text-body-sm text-secondary-text mt-xs">Isolating subject and generating transparent alpha mask.</p>
+          </div>
+        </div>
+
+        <!-- 3. Successful Processing -->
+        <div class="bg-card-bg border border-success rounded-md p-xl flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <span class="material-symbols-outlined text-[24px] text-success shrink-0" aria-hidden="true">check_circle</span>
+            <div>
+              <div class="text-title-md text-on-surface">Processing Complete</div>
+              <p class="text-body-sm text-secondary-text">Your image is ready to download · 1 credit used.</p>
+            </div>
+          </div>
+          <button type="button" class="px-md py-xs rounded bg-elevated-surface border border-border text-label-md text-on-surface">Download</button>
+        </div>
+
+        <!-- 4. Failed Processing -->
+        <div class="bg-card-bg border border-error rounded-md p-xl flex items-center justify-between gap-md">
+          <div class="flex items-center gap-md">
+            <span class="material-symbols-outlined text-[24px] text-error shrink-0" aria-hidden="true">error</span>
+            <div>
+              <div class="text-title-md text-on-surface">Processing Failed</div>
+              <p class="text-body-sm text-secondary-text">Temporary error. No credits were permanently consumed.</p>
+            </div>
+          </div>
+          <button type="button" class="px-md py-xs rounded bg-error text-label-md text-on-error">Retry</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Validation & Network Errors -->
+    <section class="flex flex-col gap-lg">
+      <h2 class="font-headline text-headline-md text-on-surface">Validation &amp; Network Alerts</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+        <!-- 5. Unsupported File Format -->
+        <div class="bg-card-bg border border-warning rounded-md p-lg flex items-start gap-md">
+          <span class="material-symbols-outlined text-[20px] text-warning shrink-0 mt-0.5" aria-hidden="true">broken_image</span>
+          <div>
+            <div class="text-title-md text-on-surface">Unsupported file format</div>
+            <p class="text-body-sm text-secondary-text mt-xs">Please upload a JPG, PNG, or WEBP image file.</p>
+          </div>
+        </div>
+
+        <!-- 6. Max File Size Exceeded -->
+        <div class="bg-card-bg border border-error rounded-md p-lg flex items-start gap-md">
+          <span class="material-symbols-outlined text-[20px] text-error shrink-0 mt-0.5" aria-hidden="true">upload_file</span>
+          <div>
+            <div class="text-title-md text-on-surface">Maximum file size exceeded</div>
+            <p class="text-body-sm text-secondary-text mt-xs">File exceeds the 10 MB upload limit. Compress or choose a smaller file.</p>
+          </div>
+        </div>
+
+        <!-- 12. Network Error -->
+        <div class="bg-card-bg border border-border rounded-md p-lg flex items-start gap-md">
+          <span class="material-symbols-outlined text-[20px] text-error shrink-0 mt-0.5" aria-hidden="true">wifi_off</span>
+          <div>
+            <div class="text-title-md text-on-surface">Network connection lost</div>
+            <p class="text-body-sm text-secondary-text mt-xs">Check your internet connection and try again.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Critical Modals & Dialogs -->
+    <section class="flex flex-col gap-lg">
+      <h2 class="font-headline text-headline-md text-on-surface">Dialogs &amp; Payment Outcomes</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-xl">
+        <!-- 7. Insufficient Credits Dialog -->
+        <div class="bg-elevated-surface border border-border rounded-lg p-xl flex flex-col gap-lg">
+          <div class="flex items-start gap-md">
+            <div class="w-10 h-10 rounded-full bg-card-bg border border-primary-purple flex items-center justify-center text-primary-purple shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+            </div>
+            <div>
+              <h3 class="font-headline text-headline-sm text-on-surface">You&#39;re out of credits</h3>
+              <p class="text-body-md text-secondary-text mt-xs">Purchase more credits to continue editing your images.</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-end gap-sm">
+            <button type="button" class="px-lg py-sm rounded bg-card-bg border border-border text-label-lg text-on-surface">Maybe Later</button>
+            <a href="../pricing-credits/PricingCredits.html" class="px-lg py-sm rounded bg-gradient-to-r from-primary to-secondary text-label-lg text-on-primary">Buy Credits</a>
+          </div>
+        </div>
+
+        <!-- 8. Payment Success -->
+        <div class="bg-elevated-surface border border-success rounded-lg p-xl flex flex-col gap-lg">
+          <div class="flex items-start gap-md">
+            <div class="w-10 h-10 rounded-full bg-card-bg border border-success flex items-center justify-center text-success shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+            </div>
+            <div>
+              <h3 class="font-headline text-headline-sm text-on-surface">Payment Successful</h3>
+              <p class="text-body-md text-secondary-text mt-xs">500 credits have been added to your account (Pro Package).</p>
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <a href="../user-dashboard/UserDashboard.html" class="px-lg py-sm rounded bg-success text-label-lg text-on-success">Start Editing</a>
+          </div>
+        </div>
+
+        <!-- 9. Payment Failure -->
+        <div class="bg-elevated-surface border border-error rounded-lg p-xl flex flex-col gap-lg">
+          <div class="flex items-start gap-md">
+            <div class="w-10 h-10 rounded-full bg-card-bg border border-error flex items-center justify-center text-error shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">cancel</span>
+            </div>
+            <div>
+              <h3 class="font-headline text-headline-sm text-on-surface">Payment Failed</h3>
+              <p class="text-body-md text-secondary-text mt-xs">Your Razorpay transaction could not be completed. No amount was charged.</p>
+            </div>
+          </div>
+          <div class="flex justify-end gap-sm">
+            <button type="button" class="px-lg py-sm rounded bg-error text-label-lg text-on-error">Retry Payment</button>
+          </div>
+        </div>
+
+        <!-- 13. Delete Confirmation -->
+        <div class="bg-elevated-surface border border-border rounded-lg p-xl flex flex-col gap-lg">
+          <div>
+            <h3 class="font-headline text-headline-sm text-on-surface">Delete image?</h3>
+            <p class="text-body-md text-secondary-text mt-xs">This will permanently remove sneaker_product_shot.png from your library.</p>
+          </div>
+          <div class="flex justify-end gap-sm">
+            <button type="button" class="px-lg py-sm rounded bg-card-bg border border-border text-label-lg text-on-surface">Cancel</button>
+            <button type="button" class="px-lg py-sm rounded bg-error text-label-lg text-on-error">Delete</button>
+          </div>
+        </div>
+
+        <!-- 14. Session Expired -->
+        <div class="bg-elevated-surface border border-border rounded-lg p-xl flex flex-col gap-lg">
+          <div>
+            <h3 class="font-headline text-headline-sm text-on-surface">Session Expired</h3>
+            <p class="text-body-md text-secondary-text mt-xs">For your security, please sign in with Google again to continue.</p>
+          </div>
+          <div class="flex justify-end">
+            <a href="../login-registration/LoginRegistration.html" class="px-lg py-sm rounded bg-gradient-to-r from-primary to-secondary text-label-lg text-on-primary">Sign In Again</a>
+          </div>
+        </div>
+
+        <!-- 11. Loading Skeletons -->
+        <div class="bg-card-bg border border-border rounded-lg p-xl flex flex-col gap-md">
+          <div class="text-label-md text-secondary-text">Loading Skeleton</div>
+          <div class="animate-pulse flex flex-col gap-sm">
+            <div class="h-24 bg-elevated-surface rounded"></div>
+            <div class="h-4 bg-elevated-surface rounded w-3/4"></div>
+            <div class="h-3 bg-elevated-surface rounded w-1/2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Empty History & 404 Page -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-xl">
+      <!-- 10. Empty Image History -->
+      <div class="bg-card-bg border border-border rounded-md p-2xl text-center flex flex-col items-center gap-md">
+        <div class="w-12 h-12 rounded-full bg-elevated-surface border border-border flex items-center justify-center text-secondary-text"><span class="material-symbols-outlined text-[24px]" aria-hidden="true">photo_library</span></div>
+        <h3 class="font-headline text-headline-sm text-on-surface">No image history yet</h3>
+        <p class="text-body-md text-secondary-text max-w-sm">Upload your first image to see your processed results here.</p>
+        <a href="../unified-image-editor/UnifiedImageEditor.html" class="px-xl py-sm rounded bg-gradient-to-r from-primary to-secondary text-label-lg text-on-primary">Upload Your First Image</a>
+      </div>
+
+      <!-- 15. 404 Page -->
+      <div class="bg-card-bg border border-border rounded-md p-2xl text-center flex flex-col items-center gap-md">
+        <span class="font-headline text-display-lg text-primary-purple tabular-nums">404</span>
+        <h3 class="font-headline text-headline-sm text-on-surface">Page not found</h3>
+        <p class="text-body-md text-secondary-text max-w-sm">The page or image you requested does not exist or has been moved.</p>
+        <a href="../landing-page/LandingPage.html" class="px-xl py-sm rounded bg-elevated-surface border border-border text-label-lg text-on-surface hover:border-outline-variant">Return to Home</a>
+      </div>
+    </section>
+  </main>
+
+
+</body></html>

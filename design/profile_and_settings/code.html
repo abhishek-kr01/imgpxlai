@@ -1,0 +1,324 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile and Settings — imgpxlai</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-bg': '#09090B',
+        'secondary-bg': '#111113',
+        'card-bg': '#18181B',
+        'elevated-surface': '#202024',
+        'surface': '#09090B',
+        'on-surface': '#FAFAFA',
+        'surface-container-low': '#111113',
+        'surface-container': '#18181B',
+        'surface-container-high': '#202024',
+        'on-surface-variant': '#A1A1AA',
+        'primary-purple': '#8B5CF6',
+        'secondary-indigo': '#6366F1',
+        'accent-cyan': '#22D3EE',
+        'on-accent-cyan': '#001F25',
+        'primary': '#6D3BD7',
+        'on-primary': '#FAFAFA',
+        'primary-container': '#23005C',
+        'on-primary-container': '#E9DDFF',
+        'secondary': '#494BD6',
+        'on-secondary': '#FAFAFA',
+        'secondary-container': '#1000A9',
+        'on-secondary-container': '#E1E0FF',
+        'primary-text': '#FAFAFA',
+        'secondary-text': '#A1A1AA',
+        'muted-text': '#71717A',
+        'border': '#27272A',
+        'outline': '#27272A',
+        'outline-variant': '#3F3F46',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'error': '#EF4444',
+        'on-error': '#1C1C1C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        'section': '64px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Left Sidebar (Dashboard Shell) -->
+  <aside class="hidden lg:flex lg:w-64 shrink-0 bg-secondary-bg border-r border-border min-h-[1024px] flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col gap-lg p-lg">
+      <div class="flex items-center justify-between px-sm py-xs">
+        <a href="../landing-page/LandingPage.html" class="flex items-center gap-sm text-on-surface">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="24" height="24" rx="6" stroke="currentColor" stroke-width="1.75" class="text-border"></rect>
+            <rect x="6" y="6" width="5" height="5" rx="1" fill="#8B5CF6"></rect>
+            <rect x="12" y="6" width="4" height="4" rx="1" fill="#6366F1" opacity="0.7"></rect>
+            <rect x="6" y="12" width="4" height="4" rx="1" fill="#6366F1" opacity="0.5"></rect>
+            <path d="M18.5 11L19.8 14.2L23 15.5L19.8 16.8L18.5 20L17.2 16.8L14 15.5L17.2 14.2L18.5 11Z" fill="#22D3EE"></path>
+          </svg>
+          <span class="font-headline text-headline-sm lowercase text-on-surface">imgpxlai</span>
+        </a>
+        <button type="button" aria-label="Collapse sidebar" class="w-8 h-8 rounded hover:bg-elevated-surface text-secondary-text hover:text-on-surface flex items-center justify-center"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">dock_to_left</span></button>
+      </div>
+
+      <nav aria-label="Dashboard Navigation" class="flex flex-col gap-xs">
+        <a href="../user-dashboard/UserDashboard.html" class="flex items-center gap-md px-md py-sm rounded text-secondary-text hover:text-on-surface hover:bg-elevated-surface text-label-lg transition-colors"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span><span>Overview</span></a>
+        <div class="pt-md pb-xs px-md"><span class="text-label-sm uppercase tracking-wider text-secondary-text">AI Tools</span></div>
+        <a href="../ai-background-remover/AiBackgroundRemover.html" class="flex items-center gap-md px-md py-sm rounded text-secondary-text hover:text-on-surface hover:bg-elevated-surface text-label-lg transition-colors"><span class="material-symbols-outlined text-[18px] text-primary-purple" aria-hidden="true">auto_fix_high</span><span>Background Remover</span></a>
+        <a href="../image-resizer/ImageResizer.html" class="flex items-center gap-md px-md py-sm rounded text-secondary-text hover:text-on-surface hover:bg-elevated-surface text-label-lg transition-colors"><span class="material-symbols-outlined text-[18px] text-accent-cyan" aria-hidden="true">aspect_ratio</span><span>Image Resizer</span></a>
+        <a href="../image-compressor/ImageCompressor.html" class="flex items-center gap-md px-md py-sm rounded text-secondary-text hover:text-on-surface hover:bg-elevated-surface text-label-lg transition-colors"><span class="material-symbols-outlined text-[18px] text-primary-purple" aria-hidden="true">compress</span><span>Image Compressor</span></a>
+        <a href="../image-filters/ImageFilters.html" class="flex items-center gap-md px-md py-sm rounded text-secondary-text hover:text-on-surface hover:bg-elevated-surface text-label-lg transition-colors"><span class="material-symbols-outlined text-[18px] text-secondary-indigo" aria-hidden="true">tune</span><span>Image Filters</span></a>
+        <a href="../image-format-converter/ImageFormatConverter.html" class="flex items-center gap-md px-md py-sm rounded text-secondary-text hover:text-on-surface hover:bg-elevated-surface text-label-lg transition-colors"><span class="material-symbols-outlined text-[18px] text-accent-cyan" aria-hidden="true">swap_horiz</span><span>Format Converter</span></a>
+        <div class="pt-md pb-xs px-md"><span class="text-label-sm uppercase tracking-wider text-secondary-text">Library &amp; Billing</span></div>
+        <a href="../my-images/MyImages.html" class="flex items-center gap-md px-md py-sm rounded text-secondary-text hover:text-on-surface hover:bg-elevated-surface text-label-lg transition-colors"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_library</span><span>My Images</span></a>
+        <a href="../pricing-credits/PricingCredits.html" class="flex items-center gap-md px-md py-sm rounded text-secondary-text hover:text-on-surface hover:bg-elevated-surface text-label-lg transition-colors"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span><span>Buy Credits</span></a>
+        <a href="../payment-history/PaymentHistory.html" class="flex items-center gap-md px-md py-sm rounded text-secondary-text hover:text-on-surface hover:bg-elevated-surface text-label-lg transition-colors"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span><span>Payment History</span></a>
+        <a href="../profile-settings/ProfileSettings.html" class="flex items-center gap-md px-md py-sm rounded bg-primary-container border border-primary-purple text-on-primary-container text-label-lg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span><span>Settings</span></a>
+      </nav>
+    </div>
+
+    <div class="p-lg border-t border-border flex flex-col gap-md">
+      <div class="bg-card-bg border border-border rounded-md p-md flex flex-col gap-sm">
+        <div class="flex items-center justify-between"><span class="text-label-md text-secondary-text">Available Credits</span><span class="text-label-lg text-on-surface tabular-nums">8 / 10</span></div>
+        <div class="w-full h-1.5 rounded-full bg-secondary-bg overflow-hidden"><div class="h-full w-4/5 bg-gradient-to-r from-primary-purple to-secondary-indigo rounded-full"></div></div>
+      </div>
+      <div class="flex items-center justify-between gap-sm px-xs">
+        <div class="flex items-center gap-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAymmvw2ANRAfEMBu_7UIW3sQqsE062aErML3AuS4-IN9aHFJjfIC_6q49E02BImAnpXNOe0KXsfC6Ms2TCAGByBxUM__vgeCVDGg1TYmDkKssNYKpbGd817StJgsNSYrJDbkLvJE0HJgre-uDR-on3FXgZ-L5oLmm6AbNhyLZNWaDO0atKIUzniOfk0KGd7nmOcBIZIf7yx1rhvCCIOkUBzDraJLqOJbFfpKDWXy1evDJklQ" alt="Alex Morgan" class="w-8 h-8 rounded-full object-cover border border-border">
+          <div><div class="text-label-md text-on-surface">Alex Morgan</div><div class="text-body-sm text-secondary-text">Free Package</div></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="h-16 bg-secondary-bg border-b border-border px-md sm:px-xl flex items-center justify-between gap-sm sm:gap-lg">
+      <div class="flex items-center gap-sm sm:gap-md min-w-0">
+        <button type="button" aria-label="Open mobile sidebar" class="lg:hidden w-9 h-9 rounded bg-card-bg border border-border text-on-surface flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span></button>
+        <nav aria-label="Breadcrumb" class="flex items-center gap-xs text-body-sm min-w-0">
+          <span class="hidden sm:inline text-secondary-text">Dashboard</span>
+          <span class="hidden sm:inline material-symbols-outlined text-[16px] text-secondary-text" aria-hidden="true">chevron_right</span>
+          <span class="text-on-surface font-medium truncate">Settings</span>
+        </nav>
+      </div>
+      <div class="flex items-center gap-sm sm:gap-md shrink-0">
+        <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-primary-container border border-primary-purple text-on-primary-container tabular-nums shrink-0 whitespace-nowrap">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">bolt</span>
+          <span class="text-label-md">8 Credits</span>
+        </span>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAymmvw2ANRAfEMBu_7UIW3sQqsE062aErML3AuS4-IN9aHFJjfIC_6q49E02BImAnpXNOe0KXsfC6Ms2TCAGByBxUM__vgeCVDGg1TYmDkKssNYKpbGd817StJgsNSYrJDbkLvJE0HJgre-uDR-on3FXgZ-L5oLmm6AbNhyLZNWaDO0atKIUzniOfk0KGd7nmOcBIZIf7yx1rhvCCIOkUBzDraJLqOJbFfpKDWXy1evDJklQ" alt="Alex Morgan" class="w-8 h-8 rounded-full object-cover border border-border shrink-0">
+      </div>
+    </header>
+
+    <main class="flex-1 p-lg sm:p-xl lg:p-2xl max-w-4xl w-full mx-auto flex flex-col gap-xl">
+      <div>
+        <h1 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-surface">Profile &amp; Settings</h1>
+        <p class="text-body-md text-secondary-text mt-xs">Manage your Google account details, credit usage, theme preference, and account lifecycle.</p>
+      </div>
+
+      <!-- Profile Section -->
+      <section class="bg-card-bg border border-border rounded-md p-xl flex flex-col gap-lg">
+        <h2 class="font-headline text-headline-sm text-on-surface pb-md border-b border-border">Profile</h2>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-lg">
+          <div class="flex items-center gap-lg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAymmvw2ANRAfEMBu_7UIW3sQqsE062aErML3AuS4-IN9aHFJjfIC_6q49E02BImAnpXNOe0KXsfC6Ms2TCAGByBxUM__vgeCVDGg1TYmDkKssNYKpbGd817StJgsNSYrJDbkLvJE0HJgre-uDR-on3FXgZ-L5oLmm6AbNhyLZNWaDO0atKIUzniOfk0KGd7nmOcBIZIf7yx1rhvCCIOkUBzDraJLqOJbFfpKDWXy1evDJklQ" alt="Alex Morgan" class="w-16 h-16 rounded-full object-cover border border-border">
+            <div>
+              <div class="text-title-md text-on-surface">Alex Morgan</div>
+              <div class="text-body-md text-secondary-text">alex.morgan@studio.dev</div>
+              <div class="inline-flex items-center gap-xs mt-xs px-sm py-xs rounded-full bg-secondary-bg border border-border text-label-md text-success">
+                <span class="w-2 h-2 rounded-full bg-success"></span>
+                <span>Google Account Connected</span>
+              </div>
+            </div>
+          </div>
+          <div class="text-body-sm text-secondary-text">
+            <div>Account created</div>
+            <div class="text-on-surface font-medium tabular-nums">Nov 18, 2026</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Credits Section -->
+      <section class="bg-card-bg border border-border rounded-md p-xl flex flex-col gap-lg">
+        <div class="flex items-center justify-between pb-md border-b border-border">
+          <h2 class="font-headline text-headline-sm text-on-surface">Credits</h2>
+          <a href="../pricing-credits/PricingCredits.html" class="text-label-lg text-on-primary-container hover:underline">Buy Credits</a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+          <div class="bg-secondary-bg border border-border rounded p-md">
+            <div class="text-label-md text-secondary-text">Current Balance</div>
+            <div class="font-headline text-headline-md text-on-surface tabular-nums mt-xs">8</div>
+          </div>
+          <div class="bg-secondary-bg border border-border rounded p-md">
+            <div class="text-label-md text-secondary-text">Total Purchased</div>
+            <div class="font-headline text-headline-md text-on-surface tabular-nums mt-xs">0</div>
+          </div>
+          <div class="bg-secondary-bg border border-border rounded p-md">
+            <div class="text-label-md text-secondary-text">Total Consumed</div>
+            <div class="font-headline text-headline-md text-on-surface tabular-nums mt-xs">2</div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between text-body-sm pt-xs">
+          <span class="text-secondary-text">Recent credit activity: 2 edits completed (Background Removal, Resizer)</span>
+          <a href="../payment-history/PaymentHistory.html" class="text-on-primary-container hover:underline">Credit History</a>
+        </div>
+      </section>
+
+      <!-- Preferences Section -->
+      <section class="bg-card-bg border border-border rounded-md p-xl flex flex-col gap-lg">
+        <h2 class="font-headline text-headline-sm text-on-surface pb-md border-b border-border">Preferences</h2>
+        <div class="flex flex-col gap-sm">
+          <span class="text-label-md text-secondary-text">Appearance Theme</span>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-sm">
+            <button type="button" class="flex items-center justify-center gap-sm px-lg py-md rounded bg-primary-container border border-primary-purple text-label-lg text-on-primary-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dark_mode</span>
+              <span>Dark Mode</span>
+            </button>
+            <button type="button" class="flex items-center justify-center gap-sm px-lg py-md rounded bg-secondary-bg border border-border text-label-lg text-secondary-text hover:text-on-surface">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">light_mode</span>
+              <span>Light Mode</span>
+            </button>
+            <button type="button" class="flex items-center justify-center gap-sm px-lg py-md rounded bg-secondary-bg border border-border text-label-lg text-secondary-text hover:text-on-surface">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">desktop_windows</span>
+              <span>System Theme</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Account Section (Destructive Isolated at Bottom) -->
+      <section class="bg-card-bg border border-border rounded-md p-xl flex flex-col gap-lg">
+        <h2 class="font-headline text-headline-sm text-on-surface pb-md border-b border-border">Account</h2>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+          <div>
+            <div class="text-title-md text-on-surface">Sign out of this device</div>
+            <div class="text-body-sm text-secondary-text">End your current Google OAuth session.</div>
+          </div>
+          <a href="../login-registration/LoginRegistration.html" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-elevated-surface border border-border text-label-lg text-on-surface hover:border-outline-variant">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+            <span>Logout</span>
+          </a>
+        </div>
+
+        <div class="pt-lg border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-md">
+          <div>
+            <div class="text-title-md text-error">Delete Account</div>
+            <div class="text-body-sm text-secondary-text">Permanently delete your account, saved images, and remaining credits.</div>
+          </div>
+          <button type="button" id="open-delete-acct" class="inline-flex items-center justify-center gap-sm px-lg py-sm rounded bg-error text-label-lg text-on-error hover:opacity-90">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete_forever</span>
+            <span>Delete Account</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Secure Account Deletion Confirmation Dialog -->
+  <div id="delete-acct-modal" hidden role="dialog" aria-modal="true" aria-labelledby="del-acct-title" class="fixed inset-0 z-50 bg-primary-bg/80 flex items-center justify-center p-lg">
+    <div class="bg-elevated-surface border border-border rounded-lg p-xl max-w-md w-full flex flex-col gap-lg shadow-2xl">
+      <div class="flex items-start gap-md">
+        <div class="w-10 h-10 rounded-full bg-card-bg border border-error flex items-center justify-center text-error shrink-0"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">warning</span></div>
+        <div>
+          <h2 id="del-acct-title" class="font-headline text-headline-sm text-on-surface">Delete your imgpxlai account?</h2>
+          <p class="text-body-md text-secondary-text mt-xs">All 24 processed images and your 8 remaining credits will be permanently erased. This cannot be undone.</p>
+        </div>
+      </div>
+      <label class="flex flex-col gap-xs">
+        <span class="text-label-md text-secondary-text">Type DELETE to confirm</span>
+        <input type="text" placeholder="DELETE" class="w-full px-md py-sm rounded bg-secondary-bg border border-border text-body-md text-on-surface placeholder-muted-text focus:outline-none focus-visible:ring-2 focus-visible:ring-error">
+      </label>
+      <div class="flex items-center justify-end gap-sm">
+        <button type="button" id="cancel-del-acct" class="px-lg py-sm rounded bg-card-bg border border-border text-label-lg text-on-surface hover:bg-secondary-bg">Cancel</button>
+        <button type="button" class="px-lg py-sm rounded bg-error text-label-lg text-on-error hover:opacity-90">Permanently Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const openBtn = document.getElementById('open-delete-acct');
+      const modal = document.getElementById('delete-acct-modal');
+      const cancelBtn = document.getElementById('cancel-del-acct');
+      if (openBtn && modal) openBtn.addEventListener('click', function () { modal.removeAttribute('hidden'); });
+      if (cancelBtn && modal) cancelBtn.addEventListener('click', function () { modal.setAttribute('hidden', ''); });
+    })();
+  </script>
+
+
+</body></html>
