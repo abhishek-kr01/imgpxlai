@@ -1,9 +1,15 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import PublicLayout from './layouts/PublicLayout';
 import AuthLayout from './layouts/AuthLayout';
 import DashboardLayout from './layouts/DashboardLayout';
 import EditorLayout from './layouts/EditorLayout';
 import DesignSystemShowcase from './pages/DesignSystemShowcase';
+import Home from './pages/public/Home';
+import ToolsOverview from './pages/public/ToolsOverview';
+import Pricing from './pages/public/Pricing';
+import Login from './pages/public/Login';
+import LegalPage from './pages/public/LegalPage';
+import NotFound from './pages/public/NotFound';
 
 function Placeholder({ name }) {
   return (
@@ -18,8 +24,13 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<PublicLayout><Placeholder name="Landing Page" /></PublicLayout>} />
-        <Route path="/login" element={<AuthLayout><Placeholder name="Login" /></AuthLayout>} />
+        <Route path="/" element={<PublicLayout><Home /></PublicLayout>} />
+        <Route path="/tools" element={<PublicLayout><ToolsOverview /></PublicLayout>} />
+        <Route path="/pricing" element={<PublicLayout><Pricing /></PublicLayout>} />
+        <Route path="/privacy" element={<PublicLayout><LegalPage type="privacy" /></PublicLayout>} />
+        <Route path="/terms" element={<PublicLayout><LegalPage type="terms" /></PublicLayout>} />
+        <Route path="/login" element={<AuthLayout><Login /></AuthLayout>} />
+
         <Route path="/dashboard" element={<DashboardLayout><Placeholder name="Dashboard" /></DashboardLayout>} />
         <Route
           path="/editor"
@@ -31,10 +42,11 @@ export default function App() {
             />
           }
         />
+
         {import.meta.env.DEV && (
           <Route path="/dev/design-system" element={<DesignSystemShowcase />} />
         )}
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<PublicLayout><NotFound /></PublicLayout>} />
       </Routes>
     </BrowserRouter>
   );

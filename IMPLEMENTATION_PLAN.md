@@ -231,8 +231,8 @@ flowchart LR
 ### Phase 3: Public Pages
 - **Objective:** Build all public marketing, legal, and login UI pages.
 - **Complexity:** Medium | **Dependencies:** Phase 2
-- [ ] `P03-T01`: Implement `Home.jsx` (`/`) and `Pricing.jsx` (`/pricing`) from Stitch HTML.
-- [ ] `P03-T02`: Implement `Login.jsx` (`/login`), `ToolsOverview`, `About`, `Legal`, and `404` pages.
+- [x] `P03-T01`: Implement `Home.jsx` (`/`) and `Pricing.jsx` (`/pricing`) from Stitch HTML.
+- [x] `P03-T02`: Implement `Login.jsx` (`/login`), `ToolsOverview`, `About`, `Legal`, and `404` pages.
 - **DoD:** All public routes render responsively with zero console errors.
 
 ### Phase 4: Authentication & User Management
