@@ -215,9 +215,9 @@ flowchart LR
 ### Phase 1: Project Foundation
 - **Objective:** Initialize `client/` and `server/`, Tailwind, Express, and MongoDB connection.
 - **Complexity:** Medium | **Dependencies:** Phase 0
-- [ ] `P01-T01`: Initialize `client/` with Vite (React JS) and Tailwind CSS.
-- [ ] `P01-T02`: Initialize `server/` with Express, Helmet, CORS, rate-limiter, and `GET /api/v1/health`.
-- [ ] `P01-T03`: Connect Mongoose to MongoDB Atlas and configure `.env.example` files.
+- [x] `P01-T01`: Initialize `client/` with Vite (React JS) and Tailwind CSS.
+- [x] `P01-T02`: Initialize `server/` with Express, Helmet, CORS, rate-limiter, and `GET /api/v1/health`.
+- [x] `P01-T03`: Connect Mongoose to MongoDB Atlas and configure `.env.example` files.
 - **DoD:** Frontend and backend dev servers run; `/api/v1/health` returns `200 OK`.
 
 ### Phase 2: Design System & Shared Components
