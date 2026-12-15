@@ -5,6 +5,8 @@ import Logo from '../components/shared/Logo';
 import Button from '../components/ui/Button';
 import IconButton from '../components/ui/IconButton';
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 const NAV_LINKS = [
   { label: 'Tools', to: '/tools' },
   { label: 'Pricing', to: '/pricing' },
@@ -71,7 +73,7 @@ export default function PublicLayout({ children }) {
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-text">
           <div className="flex items-center gap-4">
             <Logo />
-            <span>© {new Date().getFullYear()} imgpxlai. All rights reserved.</span>
+            <span>© {CURRENT_YEAR} imgpxlai. All rights reserved.</span>
           </div>
           <div className="flex items-center gap-5">
             <Link to="/privacy" className="hover:text-secondary-text">Privacy</Link>
