@@ -223,9 +223,9 @@ flowchart LR
 ### Phase 2: Design System & Shared Components
 - **Objective:** Implement `imgpxlai_design_system.md` tokens, layouts, and UI primitives.
 - **Complexity:** Medium | **Dependencies:** Phase 1
-- [ ] `P02-T01`: Configure `tailwind.config.js`, `Space Grotesk` & `Inter` fonts, and global dark-first styles.
-- [ ] `P02-T02`: Build reusable UI primitives (`Button`, `Input`, `Modal`, `Toast`, `Skeleton`, `EmptyState`, `ErrorState`).
-- [ ] `P02-T03`: Build `PublicLayout`, `AuthLayout`, `DashboardLayout`, and `EditorLayout`.
+- [x] `P02-T01`: Configure `tailwind.config.js`, `Space Grotesk` & `Inter` fonts, and global dark-first styles.
+- [x] `P02-T02`: Build reusable UI primitives (`Button`, `Input`, `Modal`, `Toast`, `Skeleton`, `EmptyState`, `ErrorState`).
+- [x] `P02-T03`: Build `PublicLayout`, `AuthLayout`, `DashboardLayout`, and `EditorLayout`.
 - **DoD:** All layouts and primitives render cleanly across desktop, tablet, and mobile.
 
 ### Phase 3: Public Pages
