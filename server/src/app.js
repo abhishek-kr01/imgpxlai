@@ -7,6 +7,8 @@ const morgan = require('morgan');
 const mongoose = require('mongoose');
 const errorHandler = require('./middleware/errorHandler');
 const ApiError = require('./utils/ApiError');
+const { verifyCsrfOrigin } = require('./middleware/csrf.middleware');
+const authRoutes = require('./routes/auth.routes');
 
 const app = express();
 
@@ -28,6 +30,7 @@ const apiLimiter = rateLimit({
   legacyHeaders: false,
 });
 app.use('/api/v1', apiLimiter);
+app.use('/api/v1', verifyCsrfOrigin);
 
 app.get('/api/v1/health', (req, res) => {
   const dbState = mongoose.connection.readyState === 1 ? 'connected' : 'disconnected';
@@ -41,6 +44,8 @@ app.get('/api/v1/health', (req, res) => {
     },
   });
 });
+
+app.use('/api/v1/auth', authRoutes);
 
 app.use((req, res, next) => {
   next(new ApiError(404, 'NOT_FOUND', `Route ${req.originalUrl} not found`));

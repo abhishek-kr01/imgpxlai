@@ -1,4 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
+import ProtectedRoute from './routes/ProtectedRoute';
 import PublicLayout from './layouts/PublicLayout';
 import AuthLayout from './layouts/AuthLayout';
 import DashboardLayout from './layouts/DashboardLayout';
@@ -22,32 +24,67 @@ function Placeholder({ name }) {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<PublicLayout><Home /></PublicLayout>} />
-        <Route path="/tools" element={<PublicLayout><ToolsOverview /></PublicLayout>} />
-        <Route path="/pricing" element={<PublicLayout><Pricing /></PublicLayout>} />
-        <Route path="/privacy" element={<PublicLayout><LegalPage type="privacy" /></PublicLayout>} />
-        <Route path="/terms" element={<PublicLayout><LegalPage type="terms" /></PublicLayout>} />
-        <Route path="/login" element={<AuthLayout><Login /></AuthLayout>} />
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<PublicLayout><Home /></PublicLayout>} />
+          <Route path="/tools" element={<PublicLayout><ToolsOverview /></PublicLayout>} />
+          <Route path="/pricing" element={<PublicLayout><Pricing /></PublicLayout>} />
+          <Route path="/privacy" element={<PublicLayout><LegalPage type="privacy" /></PublicLayout>} />
+          <Route path="/terms" element={<PublicLayout><LegalPage type="terms" /></PublicLayout>} />
+          <Route path="/login" element={<AuthLayout><Login /></AuthLayout>} />
 
-        <Route path="/dashboard" element={<DashboardLayout><Placeholder name="Dashboard" /></DashboardLayout>} />
-        <Route
-          path="/editor"
-          element={
-            <EditorLayout
-              toolRail={<span className="text-xs text-muted-text">Tools</span>}
-              canvas={<span className="text-sm text-secondary-text">Editor Canvas</span>}
-              settingsPanel={<span className="text-sm text-secondary-text">Settings Panel</span>}
-            />
-          }
-        />
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedRoute>
+                <DashboardLayout><Placeholder name="Dashboard" /></DashboardLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/editor"
+            element={
+              <ProtectedRoute>
+                <EditorLayout
+                  toolRail={<span className="text-xs text-muted-text">Tools</span>}
+                  canvas={<span className="text-sm text-secondary-text">Editor Canvas</span>}
+                  settingsPanel={<span className="text-sm text-secondary-text">Settings Panel</span>}
+                />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/history"
+            element={
+              <ProtectedRoute>
+                <DashboardLayout><Placeholder name="My Images" /></DashboardLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/payments"
+            element={
+              <ProtectedRoute>
+                <DashboardLayout><Placeholder name="Payment History" /></DashboardLayout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/settings"
+            element={
+              <ProtectedRoute>
+                <DashboardLayout><Placeholder name="Settings" /></DashboardLayout>
+              </ProtectedRoute>
+            }
+          />
 
-        {import.meta.env.DEV && (
-          <Route path="/dev/design-system" element={<DesignSystemShowcase />} />
-        )}
-        <Route path="*" element={<PublicLayout><NotFound /></PublicLayout>} />
-      </Routes>
-    </BrowserRouter>
+          {import.meta.env.DEV && (
+            <Route path="/dev/design-system" element={<DesignSystemShowcase />} />
+          )}
+          <Route path="*" element={<PublicLayout><NotFound /></PublicLayout>} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   );
 }

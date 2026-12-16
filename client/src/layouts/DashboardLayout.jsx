@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { LayoutDashboard, Wand2, History, CreditCard, Settings, Menu, X } from 'lucide-react';
+import { LayoutDashboard, Wand2, History, CreditCard, Settings, Menu, X, LogOut } from 'lucide-react';
 import Logo from '../components/shared/Logo';
 import CreditBadge from '../components/shared/CreditBadge';
 import IconButton from '../components/ui/IconButton';
+import { useAuth } from '../hooks/useAuth';
 
 const SIDEBAR_ITEMS = [
   { label: 'Dashboard', to: '/dashboard', icon: LayoutDashboard },
@@ -13,9 +14,11 @@ const SIDEBAR_ITEMS = [
   { label: 'Settings', to: '/settings', icon: Settings },
 ];
 
-export default function DashboardLayout({ children, credits = 10 }) {
+export default function DashboardLayout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const { pathname } = useLocation();
+  const { user, logout } = useAuth();
+  const credits = user?.credits ?? 0;
 
   return (
     <div className="min-h-screen flex bg-primary-bg text-primary-text">
@@ -84,6 +87,10 @@ export default function DashboardLayout({ children, credits = 10 }) {
           </div>
           <div className="flex items-center gap-3">
             <CreditBadge credits={credits} />
+            {user?.name && (
+              <span className="text-xs text-secondary-text hidden sm:inline">{user.name}</span>
+            )}
+            <IconButton icon={LogOut} label="Log out" onClick={logout} size="sm" />
           </div>
         </header>
         <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto">{children}</main>

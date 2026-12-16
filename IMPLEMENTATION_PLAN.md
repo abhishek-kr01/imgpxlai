@@ -238,8 +238,8 @@ flowchart LR
 ### Phase 4: Authentication & User Management
 - **Objective:** Implement Google OAuth 2.0, HttpOnly JWT cookies, and protected routes.
 - **Complexity:** Medium | **Dependencies:** Phase 1, Phase 3
-- [ ] `P04-T01`: Create `Users` model and Google OAuth integration (`/auth/google`, `/callback`, `/me`, `/logout`).
-- [ ] `P04-T02`: Implement one-time 10-credit signup bonus and `ProtectedRoute` on frontend.
+- [x] `P04-T01`: Create `Users` model and Google OAuth integration (`/auth/google`, `/callback`, `/me`, `/logout`).
+- [x] `P04-T02`: Implement one-time 10-credit signup bonus and `ProtectedRoute` on frontend.
 - **DoD:** Users can sign in with Google, persist sessions across refresh, and log out.
 
 ### Phase 5: Dashboard & Image Management
