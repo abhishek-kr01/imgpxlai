@@ -31,6 +31,12 @@ const userSchema = new mongoose.Schema(
       default: 10,
       min: 0,
     },
+    reservedCredits: {
+      type: Number,
+      required: true,
+      default: 0,
+      min: 0,
+    },
     hasReceivedFreeCredits: {
       type: Boolean,
       required: true,
@@ -61,4 +67,4 @@ const userSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-module.exports = mongoose.model('User', userSchema);
+module.exports = mongoose.models.User || mongoose.model('User', userSchema);

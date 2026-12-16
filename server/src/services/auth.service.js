@@ -1,5 +1,6 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
+const { recordSignupBonus } = require('./credit.service');
 const ApiError = require('../utils/ApiError');
 
 const JWT_ALGORITHM = 'HS256';
@@ -59,6 +60,7 @@ async function findOrCreateGoogleUser(profile) {
     hasReceivedFreeCredits: true,
     lastLoginAt: new Date(),
   });
+  await recordSignupBonus(user._id, 10);
   return user;
 }
 

@@ -1,0 +1,2 @@
+# Exclude Google Stitch design reference files from GitHub Linguist statistics
+design/** linguist-documentation=true
