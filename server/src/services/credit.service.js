@@ -224,6 +224,25 @@ async function listTransactions(userId, { page = 1, limit = 20 } = {}) {
   };
 }
 
+async function findStaleReservations(olderThanMs = 5 * 60 * 1000) {
+  const cutoff = new Date(Date.now() - olderThanMs);
+  return CreditTransaction.find({
+    type: 'RESERVATION',
+    status: 'PENDING',
+    createdAt: { $lt: cutoff },
+  }).lean();
+}
+
+async function reconcileReservation(userId, amount, referenceId, outcome) {
+  if (outcome === 'COMPLETED') {
+    return finalizeReservation(userId, amount, referenceId, 'Reconciled completed operation');
+  }
+  if (outcome === 'FAILED') {
+    return releaseReservation(userId, amount, referenceId, 'Reconciled failed operation — credit refunded');
+  }
+  throw new ApiError(409, 'UNKNOWN_OUTCOME', 'Cannot reconcile reservation with unknown provider outcome');
+}
+
 module.exports = {
   getBalance,
   recordSignupBonus,
@@ -231,4 +250,6 @@ module.exports = {
   finalizeReservation,
   releaseReservation,
   listTransactions,
+  findStaleReservations,
+  reconcileReservation,
 };

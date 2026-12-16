@@ -1,9 +1,10 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import request from 'supertest';
 import app from '../src/app';
-import { reserveCredits } from '../src/services/credit.service';
+import { reserveCredits, reconcileReservation, getBalance } from '../src/services/credit.service';
 import { requireIdempotencyKey } from '../src/middleware/idempotency.middleware';
 import IdempotencyRecord from '../src/models/IdempotencyRecord';
+import User from '../src/models/User';
 
 describe('Credit Management & Idempotency', () => {
   beforeEach(() => {
@@ -69,5 +70,24 @@ describe('Credit Management & Idempotency', () => {
       statusCode: 409,
       code: 'IDEMPOTENCY_CONFLICT',
     });
+  });
+
+  it('reconcileReservation rejects UNKNOWN outcome without refunding', async () => {
+    await expect(
+      reconcileReservation('507f1f77bcf86cd799439011', 1, 'ref_unknown', 'UNKNOWN')
+    ).rejects.toMatchObject({
+      statusCode: 409,
+      code: 'UNKNOWN_OUTCOME',
+    });
+  });
+
+  it('getBalance returns available and reservedCredits', async () => {
+    vi.spyOn(User, 'findById').mockReturnValue({
+      select: vi.fn().mockReturnValue({
+        lean: vi.fn().mockResolvedValue({ credits: 9, reservedCredits: 1 }),
+      }),
+    });
+    const bal = await getBalance('507f1f77bcf86cd799439011');
+    expect(bal).toEqual({ credits: 9, reservedCredits: 1 });
   });
 });
