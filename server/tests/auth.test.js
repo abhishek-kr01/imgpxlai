@@ -45,4 +45,20 @@ describe('Authentication API & JWT', () => {
     const decoded = verifyToken(token);
     expect(decoded.sub).toBe('507f1f77bcf86cd799439011');
   });
+
+  it('POST /api/v1/auth/logout rejects untrusted cross-origin requests (CSRF)', async () => {
+    const res = await request(app)
+      .post('/api/v1/auth/logout')
+      .set('Origin', 'https://evil.example');
+    expect(res.status).toBe(403);
+    expect(res.body.error.code).toBe('CSRF_ORIGIN_MISMATCH');
+  });
+
+  it('POST /api/v1/auth/logout allows trusted frontend origin', async () => {
+    const res = await request(app)
+      .post('/api/v1/auth/logout')
+      .set('Origin', 'http://localhost:5173');
+    expect(res.status).toBe(200);
+    expect(res.body.success).toBe(true);
+  });
 });
