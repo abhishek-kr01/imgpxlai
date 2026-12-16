@@ -10,6 +10,9 @@ const ALLOWED_MIMES = new Map([
   ['image/webp', 'webp'],
 ]);
 
+const MAX_DIMENSION_PX = 10000;
+const MAX_TOTAL_PIXELS = 40000000; // 40 MP
+
 function sanitizeFilename(name) {
   return (name || 'image').replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 120);
 }
@@ -30,6 +33,21 @@ async function uploadUserImage(userId, file) {
 
   const folder = `imgpxlai/users/${userId}/originals`;
   const result = await uploadImageBuffer(file.buffer, { folder });
+
+  if (
+    !result.width ||
+    !result.height ||
+    result.width > MAX_DIMENSION_PX ||
+    result.height > MAX_DIMENSION_PX ||
+    result.width * result.height > MAX_TOTAL_PIXELS
+  ) {
+    await deleteAsset(result.public_id);
+    throw new ApiError(
+      400,
+      'IMAGE_DIMENSIONS_EXCEEDED',
+      `Image dimensions must not exceed ${MAX_DIMENSION_PX}px per side or ${MAX_TOTAL_PIXELS / 1000000}MP`
+    );
+  }
 
   try {
     const signedUrl = getSignedDeliveryUrl(result.public_id, result.format);

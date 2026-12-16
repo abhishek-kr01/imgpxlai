@@ -116,7 +116,8 @@ Before building any page: read `design/DESIGN_MAPPING.md`, inspect the correspon
   - Every completed implementation must be committed and pushed to its development branch.
   - Every integration into `develop` (or `main`) **must** use an actual GitHub Pull Request via authenticated GitHub CLI (`gh`, or `C:\Program Files\GitHub CLI\gh.exe` if not in `PATH`).
   - Report the actual PR number and URL (never report `/pull/new/` or `/compare/` URLs as an existing PR).
-  - Explicit user approval is required before merging any PR. After merge, synchronize local `develop` with `origin/develop` before starting dependent work.
+  - Explicit user approval is required before merging any PR. After merge, synchronize local `develop` with `origin/develop`, verify integration, and safely delete the completed temporary branch locally (`git branch -d`) and remotely (`git push origin --delete`). Preserve unmerged or unverified branches.
+  - Only `main` (production) and `develop` (integration) are permanent branches; production releases must use an approved PR from `develop` into `main`.
   - **Strictly Prohibited:** Direct pushes to `main` or `develop`, local Git merges followed by direct pushes, bypassing required checks, force-pushing, rewriting published history, committing credentials, or deleting branches without approval.
   - If PR creation or merging fails, stop and report the blocker—never use local Git merging as a fallback.
 - **Documentation:** Update `IMPLEMENTATION_PLAN.md` and `README.md` as verified work progresses; do not modify `PRD.md` or `design/` without approval.

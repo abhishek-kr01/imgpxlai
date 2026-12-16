@@ -61,4 +61,4 @@ const imageSchema = new mongoose.Schema(
 
 imageSchema.index({ userId: 1, createdAt: -1 });
 
-module.exports = mongoose.model('Image', imageSchema);
+module.exports = mongoose.models.Image || mongoose.model('Image', imageSchema);

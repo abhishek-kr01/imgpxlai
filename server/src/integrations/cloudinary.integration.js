@@ -24,6 +24,7 @@ function uploadImageBuffer(buffer, options = {}) {
     const uploadStream = cloudinary.uploader.upload_stream(
       {
         folder: options.folder || 'imgpxlai/originals',
+        asset_folder: options.folder || 'imgpxlai/originals',
         resource_type: 'image',
         type: 'authenticated',
         use_filename: false,
