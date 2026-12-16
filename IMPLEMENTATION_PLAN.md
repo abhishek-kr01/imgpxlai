@@ -252,8 +252,8 @@ flowchart LR
 ### Phase 6: Credit Management
 - **Objective:** Implement atomic credit reservation, deduction, refund, and idempotency.
 - **Complexity:** Medium | **Dependencies:** Phase 4
-- [ ] `P06-T01`: Create `CreditTransactions` model and `creditService` with atomic operations.
-- [ ] `P06-T02`: Add `Idempotency-Key` middleware and `GET /api/v1/credits/transactions`.
+- [x] `P06-T01`: Create `CreditTransactions` model and `creditService` with atomic operations.
+- [x] `P06-T02`: Add `Idempotency-Key` middleware and `GET /api/v1/credits/transactions`.
 - **DoD:** Concurrent requests cannot overdraw credits; failed jobs refund automatically.
 
 ### Phase 7: Unified Image Editor & AI Background Removal
