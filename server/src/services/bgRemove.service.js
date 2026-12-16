@@ -6,6 +6,14 @@ const { removeBackgroundWithClearBackdrop } = require('../integrations/clearBack
 const { uploadImageBuffer, deleteAsset, getSignedDeliveryUrl } = require('../integrations/cloudinary.integration');
 
 async function processBackgroundRemoval({ userId, imageId, idempotencyKey, idempotencyRecordId }) {
+  if (!process.env.CLEARBACKDROP_API_URL || !process.env.CLEARBACKDROP_API_KEY) {
+    throw new (require('../utils/ApiError'))(
+      503,
+      'CLEARBACKDROP_NOT_CONFIGURED',
+      'ClearBackdrop API credentials are not configured'
+    );
+  }
+
   const sourceImage = await getUserImageById(userId, imageId);
   const referenceId = `bg_remove_${userId}_${idempotencyKey}`;
 
