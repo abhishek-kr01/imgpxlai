@@ -1,9 +1,23 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { Button } from '../../components/ui';
+import { useAuth } from '../../context/AuthContext';
+
+const ERROR_MESSAGES = {
+  oauth_cancelled: 'Google sign-in was cancelled. Please try again.',
+  invalid_state: 'Security validation failed. Please try signing in again.',
+  missing_code: 'Missing authorization code from Google.',
+  auth_failed: 'Authentication failed. Please try again.',
+};
 
 export default function Login() {
-  const [notice, setNotice] = useState(false);
+  const { isAuthenticated, loading, loginWithGoogle } = useAuth();
+  const [searchParams] = useSearchParams();
+  const errorKey = searchParams.get('error');
+  const errorMessage = errorKey ? ERROR_MESSAGES[errorKey] || ERROR_MESSAGES.auth_failed : null;
+
+  if (!loading && isAuthenticated) {
+    return <Navigate to="/dashboard" replace />;
+  }
 
   return (
     <div className="text-center space-y-6">
@@ -16,20 +30,16 @@ export default function Login() {
         </p>
       </div>
 
-      {notice && (
+      {errorMessage && (
         <div
-          role="status"
-          className="p-3 rounded bg-warning/10 border border-warning/30 text-xs text-warning text-left"
+          role="alert"
+          className="p-3 rounded bg-error/10 border border-error/30 text-xs text-error text-left"
         >
-          Google OAuth backend integration is pending in the next phase.
+          {errorMessage}
         </div>
       )}
 
-      <Button
-        size="lg"
-        className="w-full"
-        onClick={() => setNotice(true)}
-      >
+      <Button size="lg" className="w-full" onClick={loginWithGoogle} isLoading={loading}>
         Continue with Google
       </Button>
 
