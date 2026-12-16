@@ -9,6 +9,8 @@ const errorHandler = require('./middleware/errorHandler');
 const ApiError = require('./utils/ApiError');
 const { verifyCsrfOrigin } = require('./middleware/csrf.middleware');
 const authRoutes = require('./routes/auth.routes');
+const imageRoutes = require('./routes/image.routes');
+const dashboardRoutes = require('./routes/dashboard.routes');
 
 const app = express();
 
@@ -46,6 +48,8 @@ app.get('/api/v1/health', (req, res) => {
 });
 
 app.use('/api/v1/auth', authRoutes);
+app.use('/api/v1/images', imageRoutes);
+app.use('/api/v1/dashboard', dashboardRoutes);
 
 app.use((req, res, next) => {
   next(new ApiError(404, 'NOT_FOUND', `Route ${req.originalUrl} not found`));

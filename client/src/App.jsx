@@ -12,6 +12,7 @@ import Pricing from './pages/public/Pricing';
 import Login from './pages/public/Login';
 import LegalPage from './pages/public/LegalPage';
 import NotFound from './pages/public/NotFound';
+import Dashboard from './pages/protected/Dashboard';
 
 function Placeholder({ name }) {
   return (
@@ -38,7 +39,7 @@ export default function App() {
             path="/dashboard"
             element={
               <ProtectedRoute>
-                <DashboardLayout><Placeholder name="Dashboard" /></DashboardLayout>
+                <DashboardLayout><Dashboard /></DashboardLayout>
               </ProtectedRoute>
             }
           />
