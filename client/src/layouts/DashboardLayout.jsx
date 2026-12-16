@@ -21,9 +21,9 @@ export default function DashboardLayout({ children }) {
   const credits = user?.credits ?? 0;
 
   return (
-    <div className="min-h-screen flex bg-primary-bg text-primary-text">
+    <div className="min-h-screen lg:h-screen lg:overflow-hidden flex bg-primary-bg text-primary-text">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex w-60 flex-col border-r border-border bg-secondary-bg">
+      <aside className="hidden lg:flex w-60 flex-col border-r border-border bg-secondary-bg overflow-y-auto shrink-0">
         <div className="h-16 px-5 flex items-center border-b border-border">
           <Logo to="/dashboard" />
         </div>
@@ -75,8 +75,8 @@ export default function DashboardLayout({ children }) {
       )}
 
       {/* Main Content */}
-      <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-16 px-4 sm:px-6 border-b border-border bg-secondary-bg/60 flex items-center justify-between">
+      <div className="flex-1 flex flex-col min-w-0 min-h-0">
+        <header className="sticky top-0 z-30 h-16 px-4 sm:px-6 border-b border-border bg-secondary-bg/90 backdrop-blur-sm flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
             <div className="lg:hidden">
               <IconButton icon={Menu} label="Open sidebar" onClick={() => setSidebarOpen(true)} />

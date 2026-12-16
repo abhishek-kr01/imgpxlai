@@ -245,8 +245,8 @@ flowchart LR
 ### Phase 5: Dashboard & Image Management
 - **Objective:** Implement Cloudinary upload pipeline and user dashboard.
 - **Complexity:** Medium | **Dependencies:** Phase 4
-- [ ] `P05-T01`: Create `Images` model and `POST /api/v1/images/upload` with magic-byte & 10 MB validation.
-- [ ] `P05-T02`: Build `Dashboard.jsx` (`/dashboard`) with KPIs, `ImageUploader`, and recent activity.
+- [x] `P05-T01`: Create `Images` model and `POST /api/v1/images/upload` with magic-byte & 10 MB validation.
+- [x] `P05-T02`: Build `Dashboard.jsx` (`/dashboard`) with KPIs, `ImageUploader`, and recent activity.
 - **DoD:** Valid images upload to Cloudinary, save to MongoDB, and display on Dashboard.
 
 ### Phase 6: Credit Management
