@@ -117,7 +117,10 @@ export default function Editor() {
         <span className="text-xs tabular-nums w-10 text-center">{zoom}%</span>
         <IconButton icon={ZoomIn} label="Zoom in" size="sm" onClick={() => setZoom((z) => Math.min(200, z + 25))} />
       </div>
-      <div style={{ transform: `scale(${zoom / 100})`, transformOrigin: 'center' }} className="transition-transform">
+      <div
+        style={{ transform: `scale(${zoom / 100})`, transformOrigin: 'center' }}
+        className="w-full flex justify-center transition-transform"
+      >
         {processedUrl ? (
           <BeforeAfterSlider beforeUrl={selectedImage.secureUrl} afterUrl={processedUrl} alt={selectedImage.originalName} />
         ) : (

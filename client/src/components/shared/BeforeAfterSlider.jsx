@@ -4,7 +4,7 @@ export default function BeforeAfterSlider({ beforeUrl, afterUrl, alt = 'Edited i
   const [position, setPosition] = useState(50);
 
   return (
-    <div className="relative w-full max-w-2xl aspect-video rounded-lg overflow-hidden border border-border select-none bg-[linear-gradient(45deg,#18181B_25%,transparent_25%),linear-gradient(-45deg,#18181B_25%,transparent_25%),linear-gradient(45deg,transparent_75%,#18181B_75%),linear-gradient(-45deg,transparent_75%,#18181B_75%)] bg-[length:20px_20px] bg-[position:0_0,0_10px,10px_-10px,-10px_0]">
+    <div className="relative w-full max-w-2xl h-[55vh] min-h-[280px] max-h-[520px] rounded-lg overflow-hidden border border-border select-none bg-[linear-gradient(45deg,#18181B_25%,transparent_25%),linear-gradient(-45deg,#18181B_25%,transparent_25%),linear-gradient(45deg,transparent_75%,#18181B_75%),linear-gradient(-45deg,transparent_75%,#18181B_75%)] bg-[length:20px_20px] bg-[position:0_0,0_10px,10px_-10px,-10px_0]">
       <img
         src={afterUrl}
         alt={`${alt} processed`}
