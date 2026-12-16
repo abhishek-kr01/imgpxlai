@@ -1,6 +1,6 @@
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { Button } from '../../components/ui';
-import { useAuth } from '../../context/AuthContext';
+import { useAuth } from '../../hooks/useAuth';
 
 const ERROR_MESSAGES = {
   oauth_cancelled: 'Google sign-in was cancelled. Please try again.',

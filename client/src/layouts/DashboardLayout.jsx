@@ -4,7 +4,7 @@ import { LayoutDashboard, Wand2, History, CreditCard, Settings, Menu, X, LogOut 
 import Logo from '../components/shared/Logo';
 import CreditBadge from '../components/shared/CreditBadge';
 import IconButton from '../components/ui/IconButton';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../hooks/useAuth';
 
 const SIDEBAR_ITEMS = [
   { label: 'Dashboard', to: '/dashboard', icon: LayoutDashboard },
