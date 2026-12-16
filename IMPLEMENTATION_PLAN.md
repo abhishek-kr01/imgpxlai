@@ -215,45 +215,45 @@ flowchart LR
 ### Phase 1: Project Foundation
 - **Objective:** Initialize `client/` and `server/`, Tailwind, Express, and MongoDB connection.
 - **Complexity:** Medium | **Dependencies:** Phase 0
-- [ ] `P01-T01`: Initialize `client/` with Vite (React JS) and Tailwind CSS.
-- [ ] `P01-T02`: Initialize `server/` with Express, Helmet, CORS, rate-limiter, and `GET /api/v1/health`.
-- [ ] `P01-T03`: Connect Mongoose to MongoDB Atlas and configure `.env.example` files.
+- [x] `P01-T01`: Initialize `client/` with Vite (React JS) and Tailwind CSS.
+- [x] `P01-T02`: Initialize `server/` with Express, Helmet, CORS, rate-limiter, and `GET /api/v1/health`.
+- [x] `P01-T03`: Connect Mongoose to MongoDB Atlas and configure `.env.example` files.
 - **DoD:** Frontend and backend dev servers run; `/api/v1/health` returns `200 OK`.
 
 ### Phase 2: Design System & Shared Components
 - **Objective:** Implement `imgpxlai_design_system.md` tokens, layouts, and UI primitives.
 - **Complexity:** Medium | **Dependencies:** Phase 1
-- [ ] `P02-T01`: Configure `tailwind.config.js`, `Space Grotesk` & `Inter` fonts, and global dark-first styles.
-- [ ] `P02-T02`: Build reusable UI primitives (`Button`, `Input`, `Modal`, `Toast`, `Skeleton`, `EmptyState`, `ErrorState`).
-- [ ] `P02-T03`: Build `PublicLayout`, `AuthLayout`, `DashboardLayout`, and `EditorLayout`.
+- [x] `P02-T01`: Configure `tailwind.config.js`, `Space Grotesk` & `Inter` fonts, and global dark-first styles.
+- [x] `P02-T02`: Build reusable UI primitives (`Button`, `Input`, `Modal`, `Toast`, `Skeleton`, `EmptyState`, `ErrorState`).
+- [x] `P02-T03`: Build `PublicLayout`, `AuthLayout`, `DashboardLayout`, and `EditorLayout`.
 - **DoD:** All layouts and primitives render cleanly across desktop, tablet, and mobile.
 
 ### Phase 3: Public Pages
 - **Objective:** Build all public marketing, legal, and login UI pages.
 - **Complexity:** Medium | **Dependencies:** Phase 2
-- [ ] `P03-T01`: Implement `Home.jsx` (`/`) and `Pricing.jsx` (`/pricing`) from Stitch HTML.
-- [ ] `P03-T02`: Implement `Login.jsx` (`/login`), `ToolsOverview`, `About`, `Legal`, and `404` pages.
+- [x] `P03-T01`: Implement `Home.jsx` (`/`) and `Pricing.jsx` (`/pricing`) from Stitch HTML.
+- [x] `P03-T02`: Implement `Login.jsx` (`/login`), `ToolsOverview`, `About`, `Legal`, and `404` pages.
 - **DoD:** All public routes render responsively with zero console errors.
 
 ### Phase 4: Authentication & User Management
 - **Objective:** Implement Google OAuth 2.0, HttpOnly JWT cookies, and protected routes.
 - **Complexity:** Medium | **Dependencies:** Phase 1, Phase 3
-- [ ] `P04-T01`: Create `Users` model and Google OAuth integration (`/auth/google`, `/callback`, `/me`, `/logout`).
-- [ ] `P04-T02`: Implement one-time 10-credit signup bonus and `ProtectedRoute` on frontend.
+- [x] `P04-T01`: Create `Users` model and Google OAuth integration (`/auth/google`, `/callback`, `/me`, `/logout`).
+- [x] `P04-T02`: Implement one-time 10-credit signup bonus and `ProtectedRoute` on frontend.
 - **DoD:** Users can sign in with Google, persist sessions across refresh, and log out.
 
 ### Phase 5: Dashboard & Image Management
 - **Objective:** Implement Cloudinary upload pipeline and user dashboard.
 - **Complexity:** Medium | **Dependencies:** Phase 4
-- [ ] `P05-T01`: Create `Images` model and `POST /api/v1/images/upload` with magic-byte & 10 MB validation.
-- [ ] `P05-T02`: Build `Dashboard.jsx` (`/dashboard`) with KPIs, `ImageUploader`, and recent activity.
+- [x] `P05-T01`: Create `Images` model and `POST /api/v1/images/upload` with magic-byte & 10 MB validation.
+- [x] `P05-T02`: Build `Dashboard.jsx` (`/dashboard`) with KPIs, `ImageUploader`, and recent activity.
 - **DoD:** Valid images upload to Cloudinary, save to MongoDB, and display on Dashboard.
 
 ### Phase 6: Credit Management
 - **Objective:** Implement atomic credit reservation, deduction, refund, and idempotency.
 - **Complexity:** Medium | **Dependencies:** Phase 4
-- [ ] `P06-T01`: Create `CreditTransactions` model and `creditService` with atomic operations.
-- [ ] `P06-T02`: Add `Idempotency-Key` middleware and `GET /api/v1/credits/transactions`.
+- [x] `P06-T01`: Create `CreditTransactions` model and `creditService` with atomic operations.
+- [x] `P06-T02`: Add `Idempotency-Key` middleware and `GET /api/v1/credits/transactions`.
 - **DoD:** Concurrent requests cannot overdraw credits; failed jobs refund automatically.
 
 ### Phase 7: Unified Image Editor & AI Background Removal
