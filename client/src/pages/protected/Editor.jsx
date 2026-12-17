@@ -69,15 +69,26 @@ export default function Editor() {
     }
   };
 
-  const handleDownload = () => {
+  const handleDownload = async () => {
     const url = processedUrl || selectedImage?.secureUrl;
     if (!url) return;
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = processedUrl ? `bg-removed-${selectedImage.originalName}.png` : selectedImage.originalName;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    a.click();
+    const baseName = (selectedImage?.originalName || 'image').replace(/\.[^/.]+$/, '');
+    const fileName = processedUrl ? `bg-removed-${baseName}.png` : selectedImage.originalName;
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('Download failed');
+      const blob = await res.blob();
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(blobUrl);
+    } catch {
+      setError('Failed to download image. Please try again.');
+    }
   };
 
   const toolRail = (
@@ -111,25 +122,27 @@ export default function Editor() {
       onAction={() => navigate('/dashboard')}
     />
   ) : (
-    <div className="flex flex-col items-center gap-4 w-full">
-      <div className="flex items-center gap-2 bg-card-bg border border-border rounded-full px-3 py-1">
+    <div className="flex flex-col items-center gap-3 w-full h-full min-h-0">
+      <div className="shrink-0 z-10 flex items-center gap-2 bg-card-bg border border-border rounded-full px-3 py-1">
         <IconButton icon={ZoomOut} label="Zoom out" size="sm" onClick={() => setZoom((z) => Math.max(50, z - 25))} />
         <span className="text-xs tabular-nums w-10 text-center">{zoom}%</span>
         <IconButton icon={ZoomIn} label="Zoom in" size="sm" onClick={() => setZoom((z) => Math.min(200, z + 25))} />
       </div>
-      <div
-        style={{ transform: `scale(${zoom / 100})`, transformOrigin: 'center' }}
-        className="w-full flex justify-center transition-transform"
-      >
-        {processedUrl ? (
-          <BeforeAfterSlider beforeUrl={selectedImage.secureUrl} afterUrl={processedUrl} alt={selectedImage.originalName} />
-        ) : (
-          <img
-            src={selectedImage.secureUrl}
-            alt={selectedImage.originalName}
-            className="max-h-[65vh] rounded-lg border border-border object-contain"
-          />
-        )}
+      <div className="flex-1 w-full min-h-0 overflow-auto flex items-center justify-center p-4">
+        <div
+          style={{ transform: `scale(${zoom / 100})`, transformOrigin: 'center' }}
+          className="w-full flex justify-center transition-transform"
+        >
+          {processedUrl ? (
+            <BeforeAfterSlider beforeUrl={selectedImage.secureUrl} afterUrl={processedUrl} alt={selectedImage.originalName} />
+          ) : (
+            <img
+              src={selectedImage.secureUrl}
+              alt={selectedImage.originalName}
+              className="max-h-[60vh] rounded-lg border border-border object-contain"
+            />
+          )}
+        </div>
       </div>
     </div>
   );
