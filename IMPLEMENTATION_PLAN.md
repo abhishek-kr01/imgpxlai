@@ -285,6 +285,12 @@ flowchart LR
 - [x] `P10-T01`: Seed `CreditPackages` and implement `/payments/create-order`, `/verify`, `/history`.
 - [x] `P10-T02`: Implement `/webhooks/razorpay` with raw-body signature verification and idempotency.
 - [x] `P10-T03`: Wire `Pricing.jsx` and `PaymentHistory.jsx` to Razorpay Checkout.
+- **Outstanding Pre-Release Payment Verifications:**
+  - [ ] Actual Razorpay Test Mode webhook delivery verification using the deployed backend HTTPS URL.
+  - [ ] End-to-end checkout and webhook concurrency verification.
+  - [ ] Duplicate and out-of-order webhook event verification.
+  - [ ] Payment reconciliation and transaction rollback verification.
+  - [ ] Razorpay production readiness and Live Mode configuration.
 - **DoD:** Test Mode payments allocate credits once and prevent duplicate webhook credits.
 
 ### Phase 11: Security, Testing & Optimization
