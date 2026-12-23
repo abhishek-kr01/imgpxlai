@@ -4,7 +4,6 @@ import ProtectedRoute from './routes/ProtectedRoute';
 import PublicLayout from './layouts/PublicLayout';
 import AuthLayout from './layouts/AuthLayout';
 import DashboardLayout from './layouts/DashboardLayout';
-import EditorLayout from './layouts/EditorLayout';
 import DesignSystemShowcase from './pages/DesignSystemShowcase';
 import Home from './pages/public/Home';
 import ToolsOverview from './pages/public/ToolsOverview';
@@ -13,6 +12,7 @@ import Login from './pages/public/Login';
 import LegalPage from './pages/public/LegalPage';
 import NotFound from './pages/public/NotFound';
 import Dashboard from './pages/protected/Dashboard';
+import Editor from './pages/protected/Editor';
 
 function Placeholder({ name }) {
   return (
@@ -47,11 +47,15 @@ export default function App() {
             path="/editor"
             element={
               <ProtectedRoute>
-                <EditorLayout
-                  toolRail={<span className="text-xs text-muted-text">Tools</span>}
-                  canvas={<span className="text-sm text-secondary-text">Editor Canvas</span>}
-                  settingsPanel={<span className="text-sm text-secondary-text">Settings Panel</span>}
-                />
+                <Editor />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/editor/:imageId"
+            element={
+              <ProtectedRoute>
+                <Editor />
               </ProtectedRoute>
             }
           />

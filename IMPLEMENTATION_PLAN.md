@@ -259,8 +259,8 @@ flowchart LR
 ### Phase 7: Unified Image Editor & AI Background Removal
 - **Objective:** Build shared editor workspace and ClearBackdrop integration.
 - **Complexity:** Large | **Dependencies:** Phase 5, Phase 6
-- [ ] `P07-T01`: Build `Editor.jsx` (`/editor`) with `EditorToolbar`, `ToolRail`, `EditorCanvas`, and `BeforeAfterSlider`.
-- [ ] `P07-T02`: Implement `clearBackdrop.integration.js` and `POST /api/v1/tools/bg-remove`.
+- [x] `P07-T01`: Build `Editor.jsx` (`/editor`) with `EditorToolbar`, `ToolRail`, `EditorCanvas`, and `BeforeAfterSlider`.
+- [x] `P07-T02`: Implement `clearBackdrop.integration.js` and `POST /api/v1/tools/bg-remove`.
 - **DoD:** One-click background removal outputs transparent PNG, deducts 1 credit, and refunds on failure.
 
 ### Phase 8: Remaining Image Editing Tools
