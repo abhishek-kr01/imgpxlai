@@ -282,9 +282,9 @@ flowchart LR
 ### Phase 10: Payments & Monetization (Razorpay Test Mode)
 - **Objective:** Enable one-time credit package purchases.
 - **Complexity:** Large | **Dependencies:** Phase 6
-- [ ] `P10-T01`: Seed `CreditPackages` and implement `/payments/create-order`, `/verify`, `/history`.
-- [ ] `P10-T02`: Implement `/webhooks/razorpay` with raw-body signature verification and idempotency.
-- [ ] `P10-T03`: Wire `Pricing.jsx` and `PaymentHistory.jsx` to Razorpay Checkout.
+- [x] `P10-T01`: Seed `CreditPackages` and implement `/payments/create-order`, `/verify`, `/history`.
+- [x] `P10-T02`: Implement `/webhooks/razorpay` with raw-body signature verification and idempotency.
+- [x] `P10-T03`: Wire `Pricing.jsx` and `PaymentHistory.jsx` to Razorpay Checkout.
 - **DoD:** Test Mode payments allocate credits once and prevent duplicate webhook credits.
 
 ### Phase 11: Security, Testing & Optimization

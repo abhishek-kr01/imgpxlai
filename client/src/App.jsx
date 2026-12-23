@@ -15,15 +15,7 @@ import Dashboard from './pages/protected/Dashboard';
 import Editor from './pages/protected/Editor';
 import ImageHistory from './pages/protected/ImageHistory';
 import Settings from './pages/protected/Settings';
-
-function Placeholder({ name }) {
-  return (
-    <div className="max-w-3xl mx-auto py-16 px-4 text-center">
-      <h1 className="text-2xl font-display font-bold mb-2">{name}</h1>
-      <p className="text-sm text-secondary-text">Placeholder route — to be implemented in upcoming phases.</p>
-    </div>
-  );
-}
+import PaymentHistory from './pages/protected/PaymentHistory';
 
 export default function App() {
   return (
@@ -73,7 +65,7 @@ export default function App() {
             path="/payments"
             element={
               <ProtectedRoute>
-                <DashboardLayout><Placeholder name="Payment History" /></DashboardLayout>
+                <DashboardLayout><PaymentHistory /></DashboardLayout>
               </ProtectedRoute>
             }
           />

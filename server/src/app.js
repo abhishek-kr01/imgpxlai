@@ -14,6 +14,8 @@ const dashboardRoutes = require('./routes/dashboard.routes');
 const creditsRoutes = require('./routes/credits.routes');
 const toolsRoutes = require('./routes/tools.routes');
 const usersRoutes = require('./routes/users.routes');
+const paymentsRoutes = require('./routes/payments.routes');
+const webhooksRoutes = require('./routes/webhooks.routes');
 
 const app = express();
 
@@ -24,6 +26,9 @@ app.use(
     credentials: true,
   })
 );
+// Razorpay webhook requires raw body for HMAC signature verification
+app.use('/api/v1/webhooks', express.raw({ type: 'application/json' }), webhooksRoutes);
+
 app.use(express.json({ limit: '1mb' }));
 app.use(cookieParser());
 app.use(morgan(process.env.NODE_ENV === 'production' ? 'combined' : 'dev'));
@@ -56,6 +61,7 @@ app.use('/api/v1/dashboard', dashboardRoutes);
 app.use('/api/v1/credits', creditsRoutes);
 app.use('/api/v1/tools', toolsRoutes);
 app.use('/api/v1/users', usersRoutes);
+app.use('/api/v1/payments', paymentsRoutes);
 
 app.use((req, res, next) => {
   next(new ApiError(404, 'NOT_FOUND', `Route ${req.originalUrl} not found`));
