@@ -296,8 +296,8 @@ flowchart LR
 ### Phase 11: Security, Testing & Optimization
 - **Objective:** Harden security and execute automated/manual test suites.
 - **Complexity:** Medium | **Dependencies:** Phase 10
-- [ ] `P11-T01`: Write unit/integration tests (credit concurrency, payment idempotency, magic-byte upload).
-- [ ] `P11-T02`: Audit CORS, rate limits, accessibility (WCAG AA), and responsive mobile editor.
+- [x] `P11-T01`: Write unit/integration tests (credit concurrency, payment idempotency, magic-byte upload).
+- [x] `P11-T02`: Audit CORS, rate limits, accessibility (WCAG AA), and responsive mobile editor.
 - **DoD:** All critical tests pass with zero high-severity security issues.
 
 ### Phase 12: Deployment & Final Verification

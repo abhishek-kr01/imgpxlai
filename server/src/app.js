@@ -18,6 +18,9 @@ const paymentsRoutes = require('./routes/payments.routes');
 const webhooksRoutes = require('./routes/webhooks.routes');
 
 const app = express();
+if (process.env.NODE_ENV === 'production') {
+  app.set('trust proxy', 1);
+}
 
 app.use(helmet());
 app.use(
