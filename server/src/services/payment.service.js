@@ -223,6 +223,7 @@ async function listPaymentHistory(userId, { page = 1, limit = 15 } = {}) {
 module.exports = {
   listActivePackages,
   createOrder,
+  allocateCreditsForPayment,
   verifyCheckoutPayment,
   handleRazorpayWebhook,
   listPaymentHistory,
