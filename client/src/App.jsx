@@ -13,6 +13,8 @@ import LegalPage from './pages/public/LegalPage';
 import NotFound from './pages/public/NotFound';
 import Dashboard from './pages/protected/Dashboard';
 import Editor from './pages/protected/Editor';
+import ImageHistory from './pages/protected/ImageHistory';
+import Settings from './pages/protected/Settings';
 
 function Placeholder({ name }) {
   return (
@@ -63,7 +65,7 @@ export default function App() {
             path="/history"
             element={
               <ProtectedRoute>
-                <DashboardLayout><Placeholder name="My Images" /></DashboardLayout>
+                <DashboardLayout><ImageHistory /></DashboardLayout>
               </ProtectedRoute>
             }
           />
@@ -79,7 +81,7 @@ export default function App() {
             path="/settings"
             element={
               <ProtectedRoute>
-                <DashboardLayout><Placeholder name="Settings" /></DashboardLayout>
+                <DashboardLayout><Settings /></DashboardLayout>
               </ProtectedRoute>
             }
           />

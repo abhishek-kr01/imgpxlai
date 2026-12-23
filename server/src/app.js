@@ -13,6 +13,7 @@ const imageRoutes = require('./routes/image.routes');
 const dashboardRoutes = require('./routes/dashboard.routes');
 const creditsRoutes = require('./routes/credits.routes');
 const toolsRoutes = require('./routes/tools.routes');
+const usersRoutes = require('./routes/users.routes');
 
 const app = express();
 
@@ -54,6 +55,7 @@ app.use('/api/v1/images', imageRoutes);
 app.use('/api/v1/dashboard', dashboardRoutes);
 app.use('/api/v1/credits', creditsRoutes);
 app.use('/api/v1/tools', toolsRoutes);
+app.use('/api/v1/users', usersRoutes);
 
 app.use((req, res, next) => {
   next(new ApiError(404, 'NOT_FOUND', `Route ${req.originalUrl} not found`));

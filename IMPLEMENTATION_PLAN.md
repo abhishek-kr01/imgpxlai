@@ -275,8 +275,8 @@ flowchart LR
 ### Phase 9: Image History & Account Settings
 - **Objective:** Build paginated image library and user settings.
 - **Complexity:** Medium | **Dependencies:** Phase 5, Phase 8
-- [ ] `P09-T01`: Implement `ImageHistory.jsx` (`/history`) with Grid/List toggle, pagination, and delete confirmation.
-- [ ] `P09-T02`: Implement `Settings.jsx` (`/settings`) with profile update, theme toggle, and account deletion.
+- [x] `P09-T01`: Implement `ImageHistory.jsx` (`/history`) with Grid/List toggle, pagination, and delete confirmation.
+- [x] `P09-T02`: Implement `Settings.jsx` (`/settings`) with profile update, theme toggle, and account deletion.
 - **DoD:** Ownership-checked history, downloads (0 credits), and account deletion work.
 
 ### Phase 10: Payments & Monetization (Razorpay Test Mode)
