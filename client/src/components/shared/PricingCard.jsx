@@ -4,7 +4,9 @@ import Card from '../ui/Card';
 import Badge from '../ui/Badge';
 import Button from '../ui/Button';
 
-export default function PricingCard({ pkg }) {
+export default function PricingCard({ pkg, onBuy, isBuying = false }) {
+  const isPaid = pkg.priceInr > 0 && typeof onBuy === 'function';
+
   return (
     <Card
       className={`flex flex-col justify-between h-full ${
@@ -32,11 +34,23 @@ export default function PricingCard({ pkg }) {
           ))}
         </ul>
       </div>
-      <Link to="/login" className="w-full">
-        <Button variant={pkg.popular ? 'primary' : 'secondary'} className="w-full" size="md">
+      {isPaid ? (
+        <Button
+          variant={pkg.popular ? 'primary' : 'secondary'}
+          className="w-full"
+          size="md"
+          isLoading={isBuying}
+          onClick={() => onBuy(pkg)}
+        >
           {pkg.cta}
         </Button>
-      </Link>
+      ) : (
+        <Link to="/login" className="w-full">
+          <Button variant={pkg.popular ? 'primary' : 'secondary'} className="w-full" size="md">
+            {pkg.cta}
+          </Button>
+        </Link>
+      )}
     </Card>
   );
 }
