@@ -2,7 +2,7 @@ const express = require('express');
 const rateLimit = require('express-rate-limit');
 const { requireAuth } = require('../middleware/auth.middleware');
 const { handleImageUploadMiddleware } = require('../middleware/upload.middleware');
-const { uploadImage, getImages, getImageById } = require('../controllers/image.controller');
+const { uploadImage, getImages, getHistory, getImageById, deleteImage } = require('../controllers/image.controller');
 
 const router = express.Router();
 
@@ -14,7 +14,9 @@ const uploadLimiter = rateLimit({
 });
 
 router.post('/upload', requireAuth, uploadLimiter, handleImageUploadMiddleware, uploadImage);
+router.get('/history', requireAuth, getHistory);
 router.get('/', requireAuth, getImages);
 router.get('/:imageId', requireAuth, getImageById);
+router.delete('/:imageId', requireAuth, deleteImage);
 
 module.exports = router;
