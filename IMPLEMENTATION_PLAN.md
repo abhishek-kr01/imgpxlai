@@ -259,39 +259,45 @@ flowchart LR
 ### Phase 7: Unified Image Editor & AI Background Removal
 - **Objective:** Build shared editor workspace and ClearBackdrop integration.
 - **Complexity:** Large | **Dependencies:** Phase 5, Phase 6
-- [ ] `P07-T01`: Build `Editor.jsx` (`/editor`) with `EditorToolbar`, `ToolRail`, `EditorCanvas`, and `BeforeAfterSlider`.
-- [ ] `P07-T02`: Implement `clearBackdrop.integration.js` and `POST /api/v1/tools/bg-remove`.
+- [x] `P07-T01`: Build `Editor.jsx` (`/editor`) with `EditorToolbar`, `ToolRail`, `EditorCanvas`, and `BeforeAfterSlider`.
+- [x] `P07-T02`: Implement `clearBackdrop.integration.js` and `POST /api/v1/tools/bg-remove`.
 - **DoD:** One-click background removal outputs transparent PNG, deducts 1 credit, and refunds on failure.
 
 ### Phase 8: Remaining Image Editing Tools
 - **Objective:** Implement Resize, Compress, Filters, and Format Conversion.
 - **Complexity:** Large | **Dependencies:** Phase 7
-- [ ] `P08-T01`: Implement `POST /api/v1/tools/resize` and `ImageResizer.jsx`.
-- [ ] `P08-T02`: Implement `POST /api/v1/tools/compress` and `ImageCompressor.jsx`.
-- [ ] `P08-T03`: Implement `POST /api/v1/tools/filter` and `ImageFilters.jsx`.
-- [ ] `P08-T04`: Implement `POST /api/v1/tools/convert` and `FormatConverter.jsx` (with JPG transparency warning).
+- [x] `P08-T01`: Implement `POST /api/v1/tools/resize` and `ImageResizer.jsx`.
+- [x] `P08-T02`: Implement `POST /api/v1/tools/compress` and `ImageCompressor.jsx`.
+- [x] `P08-T03`: Implement `POST /api/v1/tools/filter` and `ImageFilters.jsx`.
+- [x] `P08-T04`: Implement `POST /api/v1/tools/convert` and `FormatConverter.jsx` (with JPG transparency warning).
 - **DoD:** All 5 tools work end-to-end with 1-credit deduction and download.
 
 ### Phase 9: Image History & Account Settings
 - **Objective:** Build paginated image library and user settings.
 - **Complexity:** Medium | **Dependencies:** Phase 5, Phase 8
-- [ ] `P09-T01`: Implement `ImageHistory.jsx` (`/history`) with Grid/List toggle, pagination, and delete confirmation.
-- [ ] `P09-T02`: Implement `Settings.jsx` (`/settings`) with profile update, theme toggle, and account deletion.
+- [x] `P09-T01`: Implement `ImageHistory.jsx` (`/history`) with Grid/List toggle, pagination, and delete confirmation.
+- [x] `P09-T02`: Implement `Settings.jsx` (`/settings`) with profile update, theme toggle, and account deletion.
 - **DoD:** Ownership-checked history, downloads (0 credits), and account deletion work.
 
 ### Phase 10: Payments & Monetization (Razorpay Test Mode)
 - **Objective:** Enable one-time credit package purchases.
 - **Complexity:** Large | **Dependencies:** Phase 6
-- [ ] `P10-T01`: Seed `CreditPackages` and implement `/payments/create-order`, `/verify`, `/history`.
-- [ ] `P10-T02`: Implement `/webhooks/razorpay` with raw-body signature verification and idempotency.
-- [ ] `P10-T03`: Wire `Pricing.jsx` and `PaymentHistory.jsx` to Razorpay Checkout.
+- [x] `P10-T01`: Seed `CreditPackages` and implement `/payments/create-order`, `/verify`, `/history`.
+- [x] `P10-T02`: Implement `/webhooks/razorpay` with raw-body signature verification and idempotency.
+- [x] `P10-T03`: Wire `Pricing.jsx` and `PaymentHistory.jsx` to Razorpay Checkout.
+- **Outstanding Pre-Release Payment Verifications:**
+  - [ ] Actual Razorpay Test Mode webhook delivery verification using the deployed backend HTTPS URL.
+  - [ ] End-to-end checkout and webhook concurrency verification.
+  - [ ] Duplicate and out-of-order webhook event verification.
+  - [ ] Payment reconciliation and transaction rollback verification.
+  - [ ] Razorpay production readiness and Live Mode configuration.
 - **DoD:** Test Mode payments allocate credits once and prevent duplicate webhook credits.
 
 ### Phase 11: Security, Testing & Optimization
 - **Objective:** Harden security and execute automated/manual test suites.
 - **Complexity:** Medium | **Dependencies:** Phase 10
-- [ ] `P11-T01`: Write unit/integration tests (credit concurrency, payment idempotency, magic-byte upload).
-- [ ] `P11-T02`: Audit CORS, rate limits, accessibility (WCAG AA), and responsive mobile editor.
+- [x] `P11-T01`: Write unit/integration tests (credit concurrency, payment idempotency, magic-byte upload).
+- [x] `P11-T02`: Audit CORS, rate limits, accessibility (WCAG AA), and responsive mobile editor.
 - **DoD:** All critical tests pass with zero high-severity security issues.
 
 ### Phase 12: Deployment & Final Verification

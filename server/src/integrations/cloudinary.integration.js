@@ -50,15 +50,42 @@ async function deleteAsset(publicId) {
   }
 }
 
-function getSignedDeliveryUrl(publicId, format) {
+function getSignedDeliveryUrl(publicId, format, transformation) {
   ensureCloudinaryConfigured();
-  return cloudinary.url(publicId, {
+  const opts = {
     type: 'authenticated',
     resource_type: 'image',
     format,
     sign_url: true,
     secure: true,
-  });
+  };
+  if (transformation) {
+    opts.transformation = transformation;
+  }
+  return cloudinary.url(publicId, opts);
 }
 
-module.exports = { uploadImageBuffer, deleteAsset, getSignedDeliveryUrl };
+async function transformAndPersistImage({
+  sourcePublicId,
+  sourceFormat,
+  transformation,
+  targetFormat,
+  folder,
+}) {
+  ensureCloudinaryConfigured();
+  const fmt = targetFormat || sourceFormat;
+  const transformUrl = getSignedDeliveryUrl(sourcePublicId, fmt, transformation);
+  const res = await fetch(transformUrl);
+  if (!res.ok) {
+    throw new ApiError(502, 'CLOUDINARY_TRANSFORM_FAILED', `Cloudinary transformation failed with status ${res.status}`);
+  }
+  const buffer = Buffer.from(await res.arrayBuffer());
+  return uploadImageBuffer(buffer, { folder });
+}
+
+module.exports = {
+  uploadImageBuffer,
+  deleteAsset,
+  getSignedDeliveryUrl,
+  transformAndPersistImage,
+};
