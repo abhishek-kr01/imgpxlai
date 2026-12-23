@@ -19,4 +19,32 @@ export const editorService = {
     );
     return res.data?.data;
   },
+
+  async resizeImage(payload, idempotencyKey) {
+    const res = await api.post('/tools/resize', payload, {
+      headers: { 'Idempotency-Key': idempotencyKey },
+    });
+    return res.data?.data;
+  },
+
+  async compressImage(payload, idempotencyKey) {
+    const res = await api.post('/tools/compress', payload, {
+      headers: { 'Idempotency-Key': idempotencyKey },
+    });
+    return res.data?.data;
+  },
+
+  async applyFilters(payload, idempotencyKey) {
+    const res = await api.post('/tools/filter', payload, {
+      headers: { 'Idempotency-Key': idempotencyKey },
+    });
+    return res.data?.data;
+  },
+
+  async convertFormat(payload, idempotencyKey) {
+    const res = await api.post('/tools/convert', payload, {
+      headers: { 'Idempotency-Key': idempotencyKey },
+    });
+    return res.data?.data;
+  },
 };

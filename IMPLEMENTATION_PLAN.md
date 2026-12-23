@@ -266,10 +266,10 @@ flowchart LR
 ### Phase 8: Remaining Image Editing Tools
 - **Objective:** Implement Resize, Compress, Filters, and Format Conversion.
 - **Complexity:** Large | **Dependencies:** Phase 7
-- [ ] `P08-T01`: Implement `POST /api/v1/tools/resize` and `ImageResizer.jsx`.
-- [ ] `P08-T02`: Implement `POST /api/v1/tools/compress` and `ImageCompressor.jsx`.
-- [ ] `P08-T03`: Implement `POST /api/v1/tools/filter` and `ImageFilters.jsx`.
-- [ ] `P08-T04`: Implement `POST /api/v1/tools/convert` and `FormatConverter.jsx` (with JPG transparency warning).
+- [x] `P08-T01`: Implement `POST /api/v1/tools/resize` and `ImageResizer.jsx`.
+- [x] `P08-T02`: Implement `POST /api/v1/tools/compress` and `ImageCompressor.jsx`.
+- [x] `P08-T03`: Implement `POST /api/v1/tools/filter` and `ImageFilters.jsx`.
+- [x] `P08-T04`: Implement `POST /api/v1/tools/convert` and `FormatConverter.jsx` (with JPG transparency warning).
 - **DoD:** All 5 tools work end-to-end with 1-credit deduction and download.
 
 ### Phase 9: Image History & Account Settings
