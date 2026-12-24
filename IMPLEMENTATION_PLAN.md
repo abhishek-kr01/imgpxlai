@@ -303,9 +303,9 @@ flowchart LR
 ### Phase 12: Deployment & Final Verification
 - **Objective:** Deploy to Vercel + Render and run production smoke tests.
 - **Complexity:** Medium | **Dependencies:** Phase 11
-- [ ] `P12-T01`: Deploy `client/` to Vercel and `server/` to Render with production env vars.
-- [ ] `P12-T02`: Configure Google OAuth production redirect and Razorpay Test Mode webhook URL.
-- [ ] `P12-T03`: Execute end-to-end production smoke test.
+- [x] `P12-T01`: Deploy `client/` to Vercel and `server/` to Render with production env vars.
+- [x] `P12-T02`: Configure Google OAuth production redirect and Razorpay Test Mode webhook URL.
+- [x] `P12-T03`: Execute end-to-end production smoke test.
 - **DoD:** Live app passes login, upload, editing, payment, and history flows.
 
 ---
