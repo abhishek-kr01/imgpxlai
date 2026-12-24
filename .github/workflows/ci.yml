@@ -37,5 +37,5 @@ jobs:
           node-version: '22'
           cache: 'npm'
           cache-dependency-path: server/package-lock.json
-      - run: npm install --no-audit --no-fund
+      - run: npm ci
       - run: npx vitest run tests/auth.test.js tests/images.test.js tests/credits.test.js tests/tools.test.js tests/historyAndSettings.test.js tests/payments.test.js
