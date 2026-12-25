@@ -19,6 +19,7 @@ const Editor = lazy(() => import('./pages/protected/Editor'));
 const ImageHistory = lazy(() => import('./pages/protected/ImageHistory'));
 const Settings = lazy(() => import('./pages/protected/Settings'));
 const PaymentHistory = lazy(() => import('./pages/protected/PaymentHistory'));
+const About = lazy(() => import('./pages/public/About'));
 const DesignSystemShowcase = lazy(() => import('./pages/DesignSystemShowcase'));
 
 function RouteLoader() {
@@ -39,6 +40,7 @@ export default function App() {
               <Route path="/" element={<PublicLayout><Home /></PublicLayout>} />
               <Route path="/tools" element={<PublicLayout><ToolsOverview /></PublicLayout>} />
               <Route path="/pricing" element={<PublicLayout><Pricing /></PublicLayout>} />
+              <Route path="/about" element={<PublicLayout><About /></PublicLayout>} />
               <Route path="/privacy" element={<PublicLayout><LegalPage type="privacy" /></PublicLayout>} />
               <Route path="/terms" element={<PublicLayout><LegalPage type="terms" /></PublicLayout>} />
               <Route path="/login" element={<AuthLayout><Login /></AuthLayout>} />
