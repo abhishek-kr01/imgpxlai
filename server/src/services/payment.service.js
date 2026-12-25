@@ -87,7 +87,7 @@ async function allocateCreditsForPayment(paymentDoc, razorpayPaymentId, signatur
             creditedAt: new Date(),
           },
         },
-        { new: true, session }
+        { returnDocument: 'after', session }
       );
 
       if (!updatedPayment) {
@@ -99,7 +99,7 @@ async function allocateCreditsForPayment(paymentDoc, razorpayPaymentId, signatur
       const updatedUser = await User.findOneAndUpdate(
         { _id: paymentDoc.userId, status: 'active' },
         { $inc: { credits: paymentDoc.creditsToGrant } },
-        { new: true, session }
+        { returnDocument: 'after', session }
       );
 
       if (!updatedUser) {

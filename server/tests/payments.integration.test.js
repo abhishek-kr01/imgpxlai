@@ -24,7 +24,7 @@ describe.skipIf(!hasMongoUri)('Real MongoDB Payment Idempotency & Concurrency Te
     const pkg = await CreditPackage.findOneAndUpdate(
       { slug: 'starter' },
       { $setOnInsert: { slug: 'starter', name: 'Starter', priceInPaise: 9900, credits: 100, isActive: true } },
-      { upsert: true, new: true }
+      { upsert: true, returnDocument: 'after' }
     );
     pkgId = pkg._id;
   });
