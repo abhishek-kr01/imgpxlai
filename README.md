@@ -2,7 +2,7 @@
 
 **Transform Your Images. Powered by AI.**
 
-[![Release](https://img.shields.io/badge/release-v1.0.0-8B5CF6)](https://github.com/abhishek-kr01/imgpxlai/releases/tag/v1.0.0)
+[![Release](https://img.shields.io/github/v/release/abhishek-kr01/imgpxlai?color=8B5CF6)](https://github.com/abhishek-kr01/imgpxlai/releases/latest)
 [![Status](https://img.shields.io/badge/status-live-22C55E)](https://imgpxlai.poddarji.com)
 [![Node.js](https://img.shields.io/badge/node-22.x-339933)](https://nodejs.org)
 
@@ -15,7 +15,7 @@
 - **Frontend (Vercel):** https://imgpxlai.poddarji.com
 - **Backend API (Render):** https://api-imgpxlai.poddarji.com
 - **Health Check:** `GET https://api-imgpxlai.poddarji.com/api/v1/health`
-- **GitHub Release:** [v1.0.0 — Initial Stable Release](https://github.com/abhishek-kr01/imgpxlai/releases/tag/v1.0.0)
+- **GitHub Releases:** [Latest Release](https://github.com/abhishek-kr01/imgpxlai/releases/latest)
 
 ---
 

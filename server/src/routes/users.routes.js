@@ -32,7 +32,7 @@ router.patch('/profile', requireAuth, async (req, res, next) => {
     if (parsed.data.name !== undefined) updates.name = parsed.data.name;
     if (parsed.data.themePreference !== undefined) updates.themePreference = parsed.data.themePreference;
 
-    const user = await User.findByIdAndUpdate(req.user._id, { $set: updates }, { new: true });
+    const user = await User.findByIdAndUpdate(req.user._id, { $set: updates }, { returnDocument: 'after' });
     return res.status(200).json({
       success: true,
       message: 'Profile updated successfully',

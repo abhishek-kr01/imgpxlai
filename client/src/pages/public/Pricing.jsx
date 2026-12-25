@@ -5,6 +5,7 @@ import { Badge } from '../../components/ui';
 import { PRICING_PACKAGES, FAQS } from '../../constants/publicData';
 import { useAuth } from '../../hooks/useAuth';
 import api from '../../services/api';
+import { usePageMeta } from '../../hooks/usePageMeta';
 
 function loadRazorpayScript() {
   return new Promise((resolve) => {
@@ -18,6 +19,11 @@ function loadRazorpayScript() {
 }
 
 export default function Pricing() {
+  usePageMeta({
+    title: 'Pricing & Credits — imgpxlai',
+    description: 'Simple pay-as-you-go credit packages for imgpxlai. Start with 10 free credits on signup.',
+    path: '/pricing',
+  });
   const { isAuthenticated, user, refreshUser } = useAuth();
   const navigate = useNavigate();
   const [buyingSlug, setBuyingSlug] = useState('');

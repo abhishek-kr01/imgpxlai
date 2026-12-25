@@ -53,7 +53,7 @@ async function reserveCredits(userId, amount, referenceId, idempotencyKey = '', 
       const updatedUser = await User.findOneAndUpdate(
         { _id: userId, credits: { $gte: amount }, status: 'active' },
         { $inc: { credits: -amount, reservedCredits: amount } },
-        { new: true, session }
+        { returnDocument: 'after', session }
       );
 
       if (!updatedUser) {
@@ -99,7 +99,7 @@ async function finalizeReservation(userId, amount, referenceId, description = 'I
       const reservationTx = await CreditTransaction.findOneAndUpdate(
         { userId, referenceId, type: 'RESERVATION', status: 'PENDING' },
         { $set: { status: 'COMPLETED' } },
-        { new: true, session }
+        { returnDocument: 'after', session }
       );
 
       if (!reservationTx) {
@@ -109,7 +109,7 @@ async function finalizeReservation(userId, amount, referenceId, description = 'I
       const updatedUser = await User.findOneAndUpdate(
         { _id: userId, reservedCredits: { $gte: amount } },
         { $inc: { reservedCredits: -amount, totalImagesProcessed: 1 } },
-        { new: true, session }
+        { returnDocument: 'after', session }
       );
 
       if (!updatedUser) {
@@ -154,7 +154,7 @@ async function releaseReservation(userId, amount, referenceId, description = 'Im
       const reservationTx = await CreditTransaction.findOneAndUpdate(
         { userId, referenceId, type: 'RESERVATION', status: 'PENDING' },
         { $set: { status: 'RELEASED' } },
-        { new: true, session }
+        { returnDocument: 'after', session }
       );
 
       if (!reservationTx) {
@@ -164,7 +164,7 @@ async function releaseReservation(userId, amount, referenceId, description = 'Im
       const updatedUser = await User.findOneAndUpdate(
         { _id: userId, reservedCredits: { $gte: amount } },
         { $inc: { credits: amount, reservedCredits: -amount } },
-        { new: true, session }
+        { returnDocument: 'after', session }
       );
 
       if (!updatedUser) {

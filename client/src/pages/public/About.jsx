@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Sparkles, ShieldCheck, Zap, Layers, Users } from 'lucide-react';
 import { Badge, Button, Card } from '../../components/ui';
 import { TOOLS } from '../../constants/publicData';
+import { usePageMeta } from '../../hooks/usePageMeta';
 
 const AUDIENCE = [
   { title: 'Content Creators', desc: 'Prepare thumbnails, story graphics, and clean cutouts in seconds.' },
@@ -18,6 +19,11 @@ const BENEFITS = [
 ];
 
 export default function About() {
+  usePageMeta({
+    title: 'About — imgpxlai',
+    description: 'Learn about imgpxlai, our mission to make AI image editing simple and accessible, and our five cloud editing tools.',
+    path: '/about',
+  });
   return (
     <div className="divide-y divide-border">
       {/* Hero */}

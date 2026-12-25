@@ -43,6 +43,7 @@ export default function App() {
               <Route path="/about" element={<PublicLayout><About /></PublicLayout>} />
               <Route path="/privacy" element={<PublicLayout><LegalPage type="privacy" /></PublicLayout>} />
               <Route path="/terms" element={<PublicLayout><LegalPage type="terms" /></PublicLayout>} />
+              <Route path="/refund-policy" element={<PublicLayout><LegalPage type="refund" /></PublicLayout>} />
               <Route path="/login" element={<AuthLayout><Login /></AuthLayout>} />
 
               <Route
