@@ -4,10 +4,25 @@ import { ArrowRight, ChevronDown, Sparkles, Upload, Wand2, Download } from 'luci
 import { Button, Badge, Card } from '../../components/ui';
 import ToolCard from '../../components/shared/ToolCard';
 import PricingCard from '../../components/shared/PricingCard';
+import BeforeAfterSlider from '../../components/shared/BeforeAfterSlider';
 import { TOOLS, PRICING_PACKAGES, FAQS } from '../../constants/publicData';
+import { usePageMeta } from '../../hooks/usePageMeta';
+
+const DEMO_BEFORE =
+  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'><defs><linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%23312E81'/><stop offset='100%25' stop-color='%231E1B4B'/></linearGradient></defs><rect width='800' height='450' fill='url(%23bg)'/><circle cx='400' cy='225' r='115' fill='%238B5CF6'/><rect x='330' y='155' width='140' height='140' rx='24' fill='%23FAFAFA' opacity='0.92'/></svg>";
+
+const DEMO_AFTER =
+  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'><circle cx='400' cy='225' r='115' fill='%238B5CF6'/><rect x='330' y='155' width='140' height='140' rx='24' fill='%23FAFAFA' opacity='0.92'/></svg>";
 
 export default function Home() {
   const [openFaq, setOpenFaq] = useState(0);
+
+  usePageMeta({
+    title: 'imgpxlai — Transform Your Images. Powered by AI.',
+    description:
+      'Remove backgrounds with AI, resize for social media, compress without losing clarity, apply studio filters, and convert formats in one dark-first workspace.',
+    path: '/',
+  });
 
   return (
     <div className="divide-y divide-border">
@@ -36,6 +51,59 @@ export default function Home() {
           <Link to="/tools">
             <Button variant="secondary" size="lg">Explore Tools</Button>
           </Link>
+        </div>
+
+        {/* Interactive Before/After Demo */}
+        <div className="mt-14 flex flex-col items-center gap-3">
+          <BeforeAfterSlider
+            beforeUrl={DEMO_BEFORE}
+            afterUrl={DEMO_AFTER}
+            alt="AI background removal demonstration"
+          />
+          <p className="text-xs text-muted-text">
+            Drag the slider to preview instant transparent PNG background removal
+          </p>
+        </div>
+      </section>
+
+      {/* Unified Workspace Preview */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="text-center max-w-2xl mx-auto mb-10">
+          <h2 className="text-2xl sm:text-3xl font-display font-bold mb-3">
+            Unified Dark-First Editor Workspace
+          </h2>
+          <p className="text-sm text-secondary-text">
+            Switch seamlessly between all five tools with live zoom, before/after comparison, and instant downloads.
+          </p>
+        </div>
+        <div className="rounded-xl border border-border bg-card-bg overflow-hidden shadow-elevated">
+          <div className="h-11 px-4 border-b border-border bg-secondary-bg flex items-center justify-between text-xs text-secondary-text">
+            <span className="font-medium text-primary-text">product-shot.png</span>
+            <Badge variant="purple">10 Credits</Badge>
+          </div>
+          <div className="grid md:grid-cols-[72px_1fr_240px] min-h-[260px]">
+            <div className="border-b md:border-b-0 md:border-r border-border bg-secondary-bg p-3 flex md:flex-col items-center justify-center md:justify-start gap-2 text-[11px] text-muted-text">
+              <span className="px-2 py-1 rounded bg-primary-purple/20 text-primary-purple font-medium">BG</span>
+              <span>Resize</span>
+              <span>Compress</span>
+              <span>Filters</span>
+              <span>Convert</span>
+            </div>
+            <div className="p-6 flex items-center justify-center bg-primary-bg">
+              <div className="w-40 h-40 rounded-lg border border-border bg-[linear-gradient(45deg,#18181B_25%,transparent_25%),linear-gradient(-45deg,#18181B_25%,transparent_25%),linear-gradient(45deg,transparent_75%,#18181B_75%),linear-gradient(-45deg,transparent_75%,#18181B_75%)] bg-[length:20px_20px] flex items-center justify-center">
+                <div className="w-20 h-20 rounded-xl bg-gradient-to-br from-primary-purple to-accent-cyan" />
+              </div>
+            </div>
+            <div className="border-t md:border-t-0 md:border-l border-border bg-card-bg p-4 flex flex-col justify-between gap-4 text-left">
+              <div className="space-y-2">
+                <p className="text-xs font-semibold text-primary-text">AI Background Remover</p>
+                <p className="text-[11px] text-secondary-text">Transparent PNG output • 1 Credit</p>
+              </div>
+              <Link to="/login">
+                <Button size="sm" className="w-full">Try in Editor</Button>
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
