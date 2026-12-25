@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /editor
+Disallow: /history
+Disallow: /payments
+Disallow: /settings
+Disallow: /login
+
+Sitemap: https://imgpxlai.poddarji.com/sitemap.xml
