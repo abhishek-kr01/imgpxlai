@@ -1,6 +1,7 @@
 import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { Button } from '../../components/ui';
 import { useAuth } from '../../hooks/useAuth';
+import { usePageMeta } from '../../hooks/usePageMeta';
 
 const ERROR_MESSAGES = {
   oauth_cancelled: 'Google sign-in was cancelled. Please try again.',
@@ -10,6 +11,12 @@ const ERROR_MESSAGES = {
 };
 
 export default function Login() {
+  usePageMeta({
+    title: 'Sign In — imgpxlai',
+    description: 'Sign in to imgpxlai with Google to get 10 free image editing credits.',
+    path: '/login',
+    noindex: true,
+  });
   const { isAuthenticated, loading, loginWithGoogle } = useAuth();
   const [searchParams] = useSearchParams();
   const errorKey = searchParams.get('error');
